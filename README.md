@@ -4,7 +4,34 @@
 
 CHIASMA splits AI into two hemispheres - inspired by the brain's optic chiasm, where signals cross before becoming thought. System 1 runs on your device at $0. System 2 (Cloud Gemini) wakes **only** when you're genuinely stuck.
 
-**[→ Try the live sandbox](https://0xshalah.github.io/chiasma-hybrid-ai/)**
+**[→ Try the live sandbox](https://chiasma-23f64.web.app)** · **[Watch the 2:18 demo](https://youtu.be/6wi6rl10qKA)**
+
+---
+
+## Demo
+
+[![CHIASMA — split-brain AI co-pilot, 2:18 narrated demo](docs/media/demo-cover.jpg)](https://youtu.be/6wi6rl10qKA)
+
+**2:18 · narrated walkthrough · English captions** → **[Watch on YouTube](https://youtu.be/6wi6rl10qKA)**
+
+The video follows one request end to end, with real UI capture (no mockups):
+
+- **0:00** — the problem: a Stripe key, an email, a phone and a card leaving the device
+- **0:25** — the Chrome extension: System 1 scrubs 4 secrets in memory and distils a 44/300-token packet
+- **0:50** — the friction gate: 0.82 crosses the 0.75 Remote Config threshold, only the scrubbed packet escalates
+- **1:05** — Firestore proof: the stored node contains `[REDACTED_PII]`, never the raw secret
+- **1:31** — live sandbox walkthrough + Android offline queue
+- **2:00** — 19/19 tests, `tsc` clean, deployed
+
+<details>
+<summary><b>Screenshots</b></summary>
+
+| | |
+|---|---|
+| ![Architecture](docs/media/architecture.jpg) | ![Redaction in the side panel](docs/media/extension.jpg) |
+| ![Friction gate](docs/media/friction-gate.jpg) | ![Firestore proof](docs/media/firestore-proof.jpg) |
+
+</details>
 
 ---
 
@@ -72,11 +99,11 @@ You type code
 
 **No install, no account required.**
 
-1. Open **[https://0xshalah.github.io/chiasma-hybrid-ai/](https://0xshalah.github.io/chiasma-hybrid-ai/)**
+1. Open **[https://chiasma-23f64.web.app](https://chiasma-23f64.web.app)**
 2. Scroll to **Live Ecosystem Sandbox**
 3. Click **Inject Secret Key** in the editor column
 4. Watch Column 2: `sk_live_xxx` becomes `[REDACTED_PII]` instantly
-5. Watch Column 3: Friction gauge rises to 0.98 - routed to System 2
+5. Watch Column 3: Friction gauge rises past the 0.75 threshold - routed to System 2
 6. Click **Watch Demo** to see the automated walkthrough
 
 **To test the Chrome extension locally:**
@@ -223,7 +250,7 @@ Apache License 2.0
 
 ---
 
-## Kiroween 2026
+## #BuildHybridAI 2026
 
 Built for **#BuildHybridAI** (Google × Firebase × Devpost).
 
