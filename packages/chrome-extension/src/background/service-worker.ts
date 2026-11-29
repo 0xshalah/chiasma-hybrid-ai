@@ -190,11 +190,23 @@ async function handleEscalateRequest(manualTrigger = true): Promise<void> {
         firebaseBridge.getRecentContextNodes(DEFAULT_USER_ID, 5),
       ]);
       const result = await firebaseBridge.synthesizeWithSystem2(safePacket, recentNodes, {
-        preferOnDevice: false,
+        preferOnDevice: true,
         cloudModel: remoteConfig.cloudModel,
       });
-      await patchState({ synthesis: result.text, synthesisLoading: false, stage: "done" });
-      broadcast({ type: "SYNTHESIS_RESULT", synthesis: result.text });
+      const meta = {
+        inferenceSource: result.inferenceSource,
+        model: result.model,
+        latencyMs: result.latencyMs,
+        whyCloud: result.whyCloud,
+        payloadSha256: result.payloadSha256,
+      };
+      await patchState({
+        synthesis: result.text,
+        synthesisMeta: meta,
+        synthesisLoading: false,
+        stage: "done",
+      });
+      broadcast({ type: "SYNTHESIS_RESULT", synthesis: result.text, meta });
       broadcast({ type: "STAGE_UPDATE", stage: "done" as ExtensionStage });
       return;
     }

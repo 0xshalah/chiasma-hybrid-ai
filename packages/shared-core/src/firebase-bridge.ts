@@ -38,7 +38,7 @@ import {
   type RemoteConfig,
 } from "firebase/remote-config";
 
-import { DEFAULT_REMOTE_CONFIG } from "./corpus-callosum.js";
+import { DEFAULT_REMOTE_CONFIG, resolveCloudModel } from "./corpus-callosum.js";
 import { containsPII, scrubPII } from "./pii-scrubber.js";
 import type {
   ContextNode,
@@ -59,10 +59,26 @@ export interface ChiasmaFirebaseConfig {
   cloudModel?: string;
 }
 
+export type ReportedInferenceSource = "ON_DEVICE" | "IN_CLOUD" | "UNVERIFIED";
+
+export interface WirePayloadAudit {
+  payloadJson: string;
+  payloadSha256: string;
+  forbiddenFieldCount: number;
+}
+
 export interface System2SynthesisResult {
   text: string;
+  inferenceSource: ReportedInferenceSource;
   source: "firebase-ai-on-device" | "firebase-ai-cloud" | "local-fallback";
+  model: string;
+  latencyMs: number;
+  mode: string;
+  whyCloud?: string;
   mergedNodeCount: number;
+  payloadJson: string;
+  payloadSha256: string;
+  forbiddenFieldCount: number;
 }
 
 export function isFirebaseConfigured(cfg: ChiasmaFirebaseConfig): boolean {
@@ -73,6 +89,23 @@ export function isFirebaseConfigured(cfg: ChiasmaFirebaseConfig): boolean {
       !cfg.apiKey.startsWith("your-") &&
       !cfg.projectId.startsWith("your-"),
   );
+}
+
+export async function sha256Hex(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input);
+  if (globalThis.crypto?.subtle) {
+    const digest = await globalThis.crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+  // Deterministic fallback hash only if WebCrypto subtle is unavailable
+  let h = 2166136261;
+  for (let i = 0; i < data.length; i++) {
+    h ^= data[i];
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
 }
 
 /**
@@ -98,6 +131,43 @@ export function sanitizePacketForNetwork(packet: ContextPacket): ContextPacket {
     entities: scrubbedEntities,
     source: scrubbedSource,
   };
+}
+
+export async function buildWirePayload(
+  packet: ContextPacket,
+  recentNodes: ContextNode[] = [],
+): Promise<{ safePacket: ContextPacket; safeHistory: Array<{ surface: string; createdAt: string; packet: ContextPacket }>; audit: WirePayloadAudit }> {
+  const safePacket = sanitizePacketForNetwork(packet);
+  const safeHistory = recentNodes.slice(0, 5).map((n) => ({
+    surface: n.surface,
+    createdAt: n.createdAt,
+    packet: sanitizePacketForNetwork(n.packet),
+  }));
+  const wireObj = { activePacket: safePacket, recentNodes: safeHistory };
+  const payloadJson = JSON.stringify(wireObj, null, 2);
+  const payloadSha256 = await sha256Hex(payloadJson);
+  const forbiddenFieldCount = scrubPII(payloadJson).matches.length;
+  return {
+    safePacket,
+    safeHistory,
+    audit: { payloadJson, payloadSha256, forbiddenFieldCount },
+  };
+}
+
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`Inference timed out after ${timeoutMs}ms`)), timeoutMs);
+    promise.then(
+      (val) => {
+        clearTimeout(timer);
+        resolve(val);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      },
+    );
+  });
 }
 
 export class ChiasmaFirebaseBridge {
@@ -136,32 +206,36 @@ export class ChiasmaFirebaseBridge {
     this.app = existing ?? initializeApp(options, "chiasma");
     this.db = getFirestore(this.app);
 
-    // Initialize App Check when running in browser window context
-    if (typeof globalThis !== "undefined" && (this.config.appCheckDebugToken || this.config.recaptchaSiteKey)) {
+    const debugToken =
+      this.config.appCheckDebugToken && !this.config.appCheckDebugToken.startsWith("your-")
+        ? this.config.appCheckDebugToken
+        : undefined;
+
+    if (typeof globalThis !== "undefined" && "document" in globalThis && (debugToken || this.config.recaptchaSiteKey)) {
       try {
-        if (this.config.appCheckDebugToken && !this.config.appCheckDebugToken.startsWith("your-")) {
+        // The debug token must be on the global before App Check initialises.
+        if (debugToken) {
           (globalThis as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
-            this.config.appCheckDebugToken;
+            debugToken;
         }
-        if ("document" in globalThis && this.config.recaptchaSiteKey) {
-          this.appCheck = initializeAppCheck(this.app, {
-            provider: new ReCaptchaV3Provider(this.config.recaptchaSiteKey),
-            isTokenAutoRefreshEnabled: true,
-          });
-        }
+        this.appCheck = initializeAppCheck(this.app, {
+          provider: new ReCaptchaV3Provider(this.config.recaptchaSiteKey ?? "chiasma-debug-provider"),
+          isTokenAutoRefreshEnabled: true,
+          ...(debugToken ? { debugToken } : {}),
+        });
       } catch {
         // App Check may fail in non-DOM contexts (e.g. MV3 Service Worker)
+        this.appCheck = null;
       }
     }
 
-    // Initialize Remote Config when IndexedDB/browser storage is available
     if ("indexedDB" in globalThis) {
       try {
         this.remoteConfig = getRemoteConfig(this.app);
         this.remoteConfig.settings.minimumFetchIntervalMillis = 60_000;
         this.remoteConfig.defaultConfig = {
           friction_escalation_threshold: DEFAULT_REMOTE_CONFIG.frictionEscalationThreshold,
-          cloud_model: this.config.cloudModel ?? DEFAULT_REMOTE_CONFIG.cloudModel,
+          cloud_model: resolveCloudModel(this.config.cloudModel),
           app_check_enforced: true,
         };
       } catch {
@@ -173,14 +247,15 @@ export class ChiasmaFirebaseBridge {
   async fetchRemoteConfig(): Promise<RemoteConfigValues> {
     const fallback: RemoteConfigValues = {
       ...DEFAULT_REMOTE_CONFIG,
-      cloudModel: this.config.cloudModel ?? DEFAULT_REMOTE_CONFIG.cloudModel,
+      cloudModel: resolveCloudModel(this.config.cloudModel),
     };
     if (!this.remoteConfig) return fallback;
 
     try {
       await fetchAndActivate(this.remoteConfig);
       const thresholdRaw = Number(getValue(this.remoteConfig, "friction_escalation_threshold").asNumber());
-      const cloudModel = getValue(this.remoteConfig, "cloud_model").asString() || fallback.cloudModel;
+      const rawCloudModel = getValue(this.remoteConfig, "cloud_model").asString();
+      const cloudModel = resolveCloudModel(rawCloudModel || fallback.cloudModel);
       const appCheckEnforced = getValue(this.remoteConfig, "app_check_enforced").asBoolean();
       return {
         frictionEscalationThreshold:
@@ -232,40 +307,48 @@ export class ChiasmaFirebaseBridge {
 
   /**
    * Run System 2 synthesis via Firebase AI Logic (firebase/ai).
-   * Merges the scrubbed active packet with up to 5 recent Firestore ContextNodes.
+   * Must be invoked from a user interaction path so Chrome hybrid inferenceMode is allowed.
+   * Returns verified inferenceSource (ON_DEVICE | IN_CLOUD | UNVERIFIED) + measured wall latency.
    */
   async synthesizeWithSystem2(
     packet: ContextPacket,
     recentNodes: ContextNode[] = [],
-    options?: { preferOnDevice?: boolean; cloudModel?: string },
+    options?: { preferOnDevice?: boolean; cloudModel?: string; timeoutMs?: number },
   ): Promise<System2SynthesisResult> {
-    const safePacket = sanitizePacketForNetwork(packet);
-    const safeHistory = recentNodes.slice(0, 5).map((n) => ({
-      surface: n.surface,
-      createdAt: n.createdAt,
-      packet: sanitizePacketForNetwork(n.packet),
-    }));
+    const { safePacket, safeHistory, audit } = await buildWirePayload(packet, recentNodes);
+    const resolvedModel = resolveCloudModel(options?.cloudModel ?? this.config.cloudModel);
+    const mode = options?.preferOnDevice
+      ? InferenceMode.PREFER_ON_DEVICE
+      : InferenceMode.ONLY_IN_CLOUD;
+    const modeLabel = options?.preferOnDevice ? "PREFER_ON_DEVICE" : "ONLY_IN_CLOUD";
+    const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
 
     if (!this.app) {
+      const latencyMs = Math.max(0, Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0));
       return {
         text:
           "Cloud synthesis unavailable (Firebase config not set). System 1 kept all context local and scrubbed.",
+        inferenceSource: "UNVERIFIED",
         source: "local-fallback",
+        model: resolvedModel,
+        latencyMs,
+        mode: modeLabel,
+        whyCloud: "Firebase config not set; no cloud call made",
         mergedNodeCount: safeHistory.length,
+        payloadJson: audit.payloadJson,
+        payloadSha256: audit.payloadSha256,
+        forbiddenFieldCount: audit.forbiddenFieldCount,
       };
     }
 
     const ai = getAI(this.app, { backend: new GoogleAIBackend() });
-    const mode = options?.preferOnDevice
-      ? InferenceMode.PREFER_ON_DEVICE
-      : InferenceMode.ONLY_IN_CLOUD;
     const model = getGenerativeModel(ai, {
       mode,
-      model: options?.cloudModel ?? this.config.cloudModel ?? DEFAULT_REMOTE_CONFIG.cloudModel,
+      inCloudParams: { model: resolvedModel },
     });
 
     const prompt = [
-      "You are CHIASMA System 2 (Cloud Gemini).",
+      "You are CHIASMA System 2 (Hybrid Gemini).",
       "All inputs are already PII-scrubbed. Provide a concise, actionable technical synthesis (<=4 bullets).",
       "Active ContextPacket:",
       JSON.stringify(safePacket, null, 2),
@@ -274,17 +357,41 @@ export class ChiasmaFirebaseBridge {
         : "No prior cross-device nodes.",
     ].join("\n\n");
 
-    const result = await model.generateContent(prompt);
+    const result = await withTimeout(model.generateContent(prompt), options?.timeoutMs ?? 20_000);
+    const latencyMs = Math.max(0, Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0));
     const text = result.response.text() || "No synthesis returned.";
-    const inferenceSource =
-      (result.response as unknown as { inferenceSource?: string }).inferenceSource === "ON_DEVICE"
+    const rawSource = (result.response as unknown as { inferenceSource?: string }).inferenceSource;
+    // The SDK reports "on_device" / "in_cloud" (older builds used upper case).
+    const normalizedSource = typeof rawSource === "string" ? rawSource.trim().toUpperCase().replace(/-/g, "_") : "";
+    const inferenceSource: ReportedInferenceSource =
+      normalizedSource === "ON_DEVICE" || normalizedSource === "IN_CLOUD" ? normalizedSource : "UNVERIFIED";
+
+    const source =
+      inferenceSource === "ON_DEVICE"
         ? "firebase-ai-on-device"
-        : "firebase-ai-cloud";
+        : inferenceSource === "IN_CLOUD"
+          ? "firebase-ai-cloud"
+          : "local-fallback";
+
+    let whyCloud: string | undefined;
+    if (inferenceSource === "IN_CLOUD") {
+      whyCloud = options?.preferOnDevice
+        ? "on-device model unavailable on this device"
+        : "friction escalated directly to cloud (ONLY_IN_CLOUD)";
+    }
 
     return {
       text,
-      source: inferenceSource,
+      inferenceSource,
+      source,
+      model: resolvedModel,
+      latencyMs,
+      mode: modeLabel,
+      whyCloud,
       mergedNodeCount: safeHistory.length,
+      payloadJson: audit.payloadJson,
+      payloadSha256: audit.payloadSha256,
+      forbiddenFieldCount: audit.forbiddenFieldCount,
     };
   }
 }

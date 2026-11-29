@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   STORAGE_KEY,
   DEFAULT_STATE,
@@ -12,18 +12,18 @@ async function fetchState(): Promise<ExtensionState> {
 
 export function useSandboxState() {
   const [state, setState] = useState<ExtensionState>(DEFAULT_STATE);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    // Load immediately on mount
-    fetchState().then(setState);
+    let cancelled = false;
 
-    // Poll every 500ms - most reliable way to sync side panel with SW state
-    intervalRef.current = setInterval(() => {
-      fetchState().then(setState);
-    }, 500);
+    // Single initial read on mount
+    fetchState()
+      .then((next) => {
+        if (!cancelled) setState(next);
+      })
+      .catch(() => {});
 
-    // Also react to storage changes instantly (Chrome fires this synchronously)
+    // Event-driven updates via chrome.storage.onChanged (no polling loop)
     const storageListener = (
       changes: Record<string, chrome.storage.StorageChange>,
     ) => {
@@ -34,7 +34,7 @@ export function useSandboxState() {
     chrome.storage.onChanged.addListener(storageListener);
 
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
+      cancelled = true;
       chrome.storage.onChanged.removeListener(storageListener);
     };
   }, []);

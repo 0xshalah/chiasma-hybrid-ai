@@ -34,7 +34,7 @@ export default defineConfig({
     __FIREBASE_APP_ID__: JSON.stringify(process.env.VITE_FIREBASE_APP_ID ?? ""),
     __APP_CHECK_DEBUG_TOKEN__: JSON.stringify(process.env.VITE_APP_CHECK_DEBUG_TOKEN ?? ""),
     __RECAPTCHA_SITE_KEY__: JSON.stringify(process.env.VITE_RECAPTCHA_SITE_KEY ?? ""),
-    __GEMINI_CLOUD_MODEL__: JSON.stringify(process.env.VITE_GEMINI_CLOUD_MODEL ?? "gemini-2.0-flash"),
+    __GEMINI_CLOUD_MODEL__: JSON.stringify(process.env.VITE_GEMINI_CLOUD_MODEL ?? "gemini-2.5-flash-lite"),
     __FRICTION_THRESHOLD__: JSON.stringify(process.env.VITE_FRICTION_THRESHOLD ?? "0.75"),
   },
 });

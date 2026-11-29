@@ -55,7 +55,7 @@ export function App() {
           />
           <BridgeRow
             label="Cloud model"
-            value="gemini-2.0-flash"
+            value="gemini-2.5-flash-lite"
           />
           <BridgeRow
             label="Routing"
@@ -66,6 +66,7 @@ export function App() {
 
         <SynthesisCard
           synthesis={state.synthesis}
+          meta={state.synthesisMeta}
           loading={state.synthesisLoading}
           error={state.synthesisError}
           onEscalate={escalate}

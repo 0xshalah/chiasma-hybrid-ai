@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 
 const sharedCorePath = fileURLToPath(
   new URL("../shared-core/src/index.ts", import.meta.url),
@@ -8,6 +9,8 @@ const sharedCorePath = fileURLToPath(
 
 export default defineConfig({
   plugins: [react()],
+  // .env lives at the repo root, one level above this package
+  envDir: resolve(fileURLToPath(new URL(".", import.meta.url)), "../.."),
   base: process.env.VITE_BASE || "/chiasma-hybrid-ai/",
   resolve: {
     alias: {

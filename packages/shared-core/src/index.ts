@@ -20,6 +20,9 @@ export {
   decayFriction,
   hemisphereLabel,
   DEFAULT_REMOTE_CONFIG,
+  SUPPORTED_CLOUD_MODELS,
+  resolveCloudModel,
+  type SupportedCloudModel,
 } from "./corpus-callosum.js";
 
 export {
@@ -38,9 +41,32 @@ export {
 } from "./nano-client.js";
 
 export {
+  probeCapability,
+  triggerModelDownload,
+  PROBE_MODEL_OPTIONS,
+  type CapabilityReport,
+  type CapabilityAvailability,
+  type ModelParamsReport,
+  type MeasuredBenchmark,
+} from "./device-capability.js";
+
+export {
+  scoreFriction,
+  heuristicFriction,
+  type FrictionSignals,
+  type FrictionAssessment,
+} from "./friction.js";
+
+export {
   ChiasmaFirebaseBridge,
   isFirebaseConfigured,
   sanitizePacketForNetwork,
+  buildWirePayload,
+  sha256Hex,
   type ChiasmaFirebaseConfig,
+  type ReportedInferenceSource,
+  type WirePayloadAudit,
   type System2SynthesisResult,
 } from "./firebase-bridge.js";
+
+export { explainAiError, humanizeAiError } from "./errors.js";

@@ -26,7 +26,7 @@ describe("shared-core PII Scrubber", () => {
       "auth=Bearer superSecretTokenValue1234567890",
       "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA\n-----END RSA PRIVATE KEY-----",
       "email=dev@chiasma.ai",
-      "cc=4532-1111-2222-3333",
+      "cc=4111-1111-1111-1111",
       "phone=+62 812-3456-7890",
     ].join("\n");
 
@@ -40,10 +40,17 @@ describe("shared-core PII Scrubber", () => {
   });
 
   it("merges overlapping spans cleanly without corrupting surrounding text", () => {
-    const text = "Card: 4532 1111 2222 3333 end";
+    const text = "Card: 4111 1111 1111 1111 end";
     const res = scrubPII(text);
     expect(res.redacted).toBe("Card: [REDACTED_PII] end");
     expect(containsPII(res.redacted)).toBe(false);
+  });
+
+  it("does not false-positive on epoch-ms timestamps, bare digits, or non-Luhn cards", () => {
+    const clean = "const ts = 1732900000000; const ref = '4111-1111-1111-1112'; const ip = '192.168.1.100';";
+    const res = scrubPII(clean);
+    expect(res.hasPII).toBe(false);
+    expect(res.redacted).toBe(clean);
   });
 });
 

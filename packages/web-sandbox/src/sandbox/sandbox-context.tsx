@@ -7,6 +7,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -16,29 +17,40 @@ import {
 import {
   scrubPII,
   buildContextPacket,
+  buildWirePayload,
   route,
   updateFriction,
   detectNanoCapability,
   ChiasmaFirebaseBridge,
   DEFAULT_REMOTE_CONFIG,
+  humanizeAiError,
+  resolveCloudModel,
   type ScrubResult,
   type ContextPacket,
   type FrictionScore,
   type RoutingDecision,
   type ContextNode,
+  type System2SynthesisResult,
+  type WirePayloadAudit,
 } from "@chiasma/shared-core";
 
-interface SandboxState {
+export interface SandboxState {
   editorText: string;
   scrubResult: ScrubResult;
   contextPacket: ContextPacket | null;
   friction: FrictionScore;
+  frictionReason: string | null;
+  frictionSource: "on-device" | "heuristic";
   routing: RoutingDecision | null;
   threshold: number;
   cloudModel: string;
   hasNano: boolean;
   firebaseConnected: boolean;
   cloudSynthesis: string | null;
+  synthesisResult: System2SynthesisResult | null;
+  synthesisLoading: boolean;
+  synthesisError: string | null;
+  wireAudit: WirePayloadAudit | null;
   isOffline: boolean;
   pendingQueue: ContextNode[];
   syncedNodes: ContextNode[];
@@ -50,12 +62,18 @@ const initialState: SandboxState = {
   scrubResult: { redacted: "", matches: [], hasPII: false },
   contextPacket: null,
   friction: { value: 0, trigger: "manual", timestamp: new Date().toISOString() },
+  frictionReason: null,
+  frictionSource: "heuristic",
   routing: null,
   threshold: DEFAULT_REMOTE_CONFIG.frictionEscalationThreshold,
   cloudModel: DEFAULT_REMOTE_CONFIG.cloudModel,
-  hasNano: true,
+  hasNano: false,
   firebaseConnected: false,
   cloudSynthesis: null,
+  synthesisResult: null,
+  synthesisLoading: false,
+  synthesisError: null,
+  wireAudit: null,
   isOffline: false,
   pendingQueue: [],
   syncedNodes: [],
@@ -74,7 +92,11 @@ type Action =
   | { type: "MANUAL_TRIGGER" }
   | { type: "CLEAR_MANUAL_TRIGGER" }
   | { type: "HYDRATE_RUNTIME"; hasNano: boolean; threshold: number; cloudModel: string; firebaseConnected: boolean; syncedNodes?: ContextNode[] }
-  | { type: "SET_CLOUD_SYNTHESIS"; text: string | null };
+  | { type: "SET_SYNTHESIS_LOADING" }
+  | { type: "SET_SYNTHESIS_RESULT"; result: System2SynthesisResult }
+  | { type: "SET_SYNTHESIS_ERROR"; error: string }
+  | { type: "SET_WIRE_AUDIT"; audit: WirePayloadAudit | null }
+  | { type: "SET_FRICTION_META"; value: number; reason: string; source: "on-device" | "heuristic" };
 
 const SECRET_TEXT = `// User profile config
 const config = {
@@ -101,7 +123,7 @@ const CODING_TEXT = `function calculateFrictionScore(revisions, idleTime, contex
 function buildConfig(state: SandboxState) {
   return {
     frictionEscalationThreshold: state.threshold,
-    cloudModel: state.cloudModel,
+    cloudModel: resolveCloudModel(state.cloudModel),
     appCheckEnforced: true,
   };
 }
@@ -113,13 +135,54 @@ function reducer(state: SandboxState, action: Action): SandboxState {
         ...state,
         hasNano: action.hasNano,
         threshold: action.threshold,
-        cloudModel: action.cloudModel,
+        cloudModel: resolveCloudModel(action.cloudModel),
         firebaseConnected: action.firebaseConnected,
         syncedNodes: action.syncedNodes && action.syncedNodes.length > 0 ? action.syncedNodes : state.syncedNodes,
       };
 
-    case "SET_CLOUD_SYNTHESIS":
-      return { ...state, cloudSynthesis: action.text };
+    case "SET_SYNTHESIS_LOADING":
+      return { ...state, synthesisLoading: true, synthesisError: null };
+
+    case "SET_SYNTHESIS_RESULT":
+      return {
+        ...state,
+        synthesisLoading: false,
+        synthesisError: null,
+        synthesisResult: action.result,
+        cloudSynthesis: action.result.text,
+        wireAudit: {
+          payloadJson: action.result.payloadJson,
+          payloadSha256: action.result.payloadSha256,
+          forbiddenFieldCount: action.result.forbiddenFieldCount,
+        },
+      };
+
+    case "SET_SYNTHESIS_ERROR":
+      return { ...state, synthesisLoading: false, synthesisError: action.error };
+
+    case "SET_WIRE_AUDIT":
+      return { ...state, wireAudit: action.audit };
+
+    case "SET_FRICTION_META": {
+      const friction: FrictionScore = {
+        value: action.value,
+        trigger: state.friction.trigger,
+        timestamp: new Date().toISOString(),
+      };
+      const routing = route({
+        friction,
+        device: { hasNano: state.hasNano },
+        config: buildConfig(state),
+        manualTrigger: state.manualTrigger,
+      });
+      return {
+        ...state,
+        friction,
+        frictionReason: action.reason,
+        frictionSource: action.source,
+        routing,
+      };
+    }
 
     case "SET_EDITOR_TEXT": {
       const text = action.text;
@@ -162,7 +225,16 @@ function reducer(state: SandboxState, action: Action): SandboxState {
         config: buildConfig(state),
         manualTrigger: state.manualTrigger,
       });
-      return { ...state, editorText: CODING_TEXT, scrubResult, contextPacket, friction, routing };
+      return {
+        ...state,
+        editorText: CODING_TEXT,
+        scrubResult,
+        contextPacket,
+        friction,
+        frictionReason: "Repeated edits and idle pause on friction formula",
+        frictionSource: "heuristic",
+        routing,
+      };
     }
 
     case "RESET_FRICTION": {
@@ -183,7 +255,12 @@ function reducer(state: SandboxState, action: Action): SandboxState {
         scrubResult: { redacted: "", matches: [], hasPII: false },
         contextPacket: null,
         cloudSynthesis: null,
+        synthesisResult: null,
+        synthesisError: null,
+        wireAudit: null,
         friction,
+        frictionReason: null,
+        frictionSource: "heuristic",
         routing,
         manualTrigger: false,
       };
@@ -277,6 +354,7 @@ function reducer(state: SandboxState, action: Action): SandboxState {
 interface SandboxContextValue {
   state: SandboxState;
   dispatch: React.Dispatch<Action>;
+  runHybridSynthesis: (preferOnDevice?: boolean) => Promise<void>;
 }
 
 const SandboxContext = createContext<SandboxContextValue | null>(null);
@@ -303,26 +381,60 @@ export function SandboxProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [nanoCap, remoteConfig, recentNodes] = await Promise.all([
-        detectNanoCapability(),
-        firebaseBridge.fetchRemoteConfig(),
-        firebaseBridge.isReady ? firebaseBridge.getRecentContextNodes("chiasma-default-user", 5) : Promise.resolve([]),
-      ]);
-      if (cancelled) return;
-      dispatch({
-        type: "HYDRATE_RUNTIME",
-        // Keep sandbox demo interactive even on browsers without Chrome Prompt API flags
-        hasNano: firebaseBridge.isReady ? nanoCap.hasNano : true,
-        threshold: remoteConfig.frictionEscalationThreshold,
-        cloudModel: remoteConfig.cloudModel,
-        firebaseConnected: firebaseBridge.isReady,
-        syncedNodes: recentNodes,
-      });
+      try {
+        const [nanoCap, remoteConfig, recentNodes] = await Promise.all([
+          detectNanoCapability(),
+          firebaseBridge.fetchRemoteConfig(),
+          firebaseBridge.isReady
+            ? firebaseBridge.getRecentContextNodes("chiasma-default-user", 5)
+            : Promise.resolve([]),
+        ]);
+        if (cancelled) return;
+        dispatch({
+          type: "HYDRATE_RUNTIME",
+          hasNano: nanoCap.hasNano,
+          threshold: remoteConfig.frictionEscalationThreshold,
+          cloudModel: remoteConfig.cloudModel,
+          firebaseConnected: firebaseBridge.isReady,
+          syncedNodes: recentNodes,
+        });
+      } catch (err) {
+        if (!cancelled) {
+          dispatch({
+            type: "SET_SYNTHESIS_ERROR",
+            error: err instanceof Error ? err.message : "Failed to hydrate runtime config",
+          });
+        }
+      }
     })();
     return () => {
       cancelled = true;
     };
   }, [firebaseBridge]);
+
+  // Keep Wire Inspector audit in sync with active packet + synced nodes
+  useEffect(() => {
+    if (!state.contextPacket) {
+      dispatch({ type: "SET_WIRE_AUDIT", audit: null });
+      return;
+    }
+    let cancelled = false;
+    buildWirePayload(state.contextPacket, state.syncedNodes)
+      .then(({ audit }) => {
+        if (!cancelled) dispatch({ type: "SET_WIRE_AUDIT", audit });
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          dispatch({
+            type: "SET_SYNTHESIS_ERROR",
+            error: err instanceof Error ? err.message : "Wire payload audit failed",
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [state.contextPacket, state.syncedNodes]);
 
   // Persist newly synced nodes to Firestore when Firebase is configured
   useEffect(() => {
@@ -331,28 +443,31 @@ export function SandboxProvider({ children }: { children: ReactNode }) {
     firebaseBridge.saveContextNode(latest).catch(() => {});
   }, [firebaseBridge, state.isOffline, state.syncedNodes]);
 
-  // Trigger real Firebase AI Logic System 2 synthesis when escalated & configured
-  useEffect(() => {
-    if (!firebaseBridge.isReady || state.routing?.hemisphere !== "system2" || !state.contextPacket) {
-      return;
-    }
-    let cancelled = false;
-    firebaseBridge
-      .synthesizeWithSystem2(state.contextPacket, state.syncedNodes, {
-        preferOnDevice: false,
-        cloudModel: state.cloudModel,
-      })
-      .then((res) => {
-        if (!cancelled) dispatch({ type: "SET_CLOUD_SYNTHESIS", text: res.text });
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [firebaseBridge, state.routing?.hemisphere, state.contextPacket, state.syncedNodes, state.cloudModel]);
+  // User-activation-safe hybrid synthesis call (invoked from click handler)
+  const runHybridSynthesis = useCallback(
+    async (preferOnDevice = true) => {
+      const packet =
+        state.contextPacket ??
+        buildContextPacket(scrubPII(state.editorText).redacted, "editor.ts", "web-sandbox");
+      dispatch({ type: "SET_SYNTHESIS_LOADING" });
+      try {
+        const res = await firebaseBridge.synthesizeWithSystem2(packet, state.syncedNodes, {
+          preferOnDevice,
+          cloudModel: state.cloudModel,
+        });
+        dispatch({ type: "SET_SYNTHESIS_RESULT", result: res });
+      } catch (err) {
+        dispatch({
+          type: "SET_SYNTHESIS_ERROR",
+          error: humanizeAiError(err),
+        });
+      }
+    },
+    [firebaseBridge, state.contextPacket, state.editorText, state.syncedNodes, state.cloudModel],
+  );
 
   return (
-    <SandboxContext.Provider value={{ state, dispatch }}>
+    <SandboxContext.Provider value={{ state, dispatch, runHybridSynthesis }}>
       {children}
     </SandboxContext.Provider>
   );
