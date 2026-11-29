@@ -60,7 +60,7 @@ fun HomeScreen(
         if ((friction?.value ?: 0f) > 0.75f) {
             item {
                 Text(
-                    text = "High friction — consider escalating",
+                    text = "High friction - consider escalating",
                     style = MaterialTheme.typography.labelSmall,
                     color = System2,
                 )

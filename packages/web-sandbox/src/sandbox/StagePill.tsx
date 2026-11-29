@@ -1,5 +1,5 @@
 /**
- * StagePill — AI pipeline stage indicator.
+ * StagePill - AI pipeline stage indicator.
  * Pattern from cursor's DESIGN.md: 5 pastel stage tokens, used ONLY
  * for in-product pipeline visualization, never as system action colors.
  *
@@ -48,6 +48,6 @@ export function deriveStage(
   if (hasPII && !hasPacket) return "scrubbing";
   if (hasPacket && !routing) return "distilling";
   if (routing && !isSystem2) return "routing";
-  if (isSystem2) return "cloud"; // "done" removed — route() never returns reason "done"
+  if (isSystem2) return "cloud"; // "done" removed - route() never returns reason "done"
   return "routing";
 }

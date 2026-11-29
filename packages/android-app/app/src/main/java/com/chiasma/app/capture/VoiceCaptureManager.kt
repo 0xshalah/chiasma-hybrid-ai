@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * VoiceCaptureManager — wraps Android SpeechRecognizer for voice memo capture.
+ * VoiceCaptureManager - wraps Android SpeechRecognizer for voice memo capture.
  *
  * Always runs PiiScrubber on the transcript before returning it.
  * Returns a scrubbed transcript via [result] StateFlow.
@@ -57,7 +57,7 @@ class VoiceCaptureManager(private val context: Context) {
                     val transcript = candidates?.firstOrNull() ?: ""
 
                     if (transcript.isEmpty()) {
-                        _state.value = CaptureState.Error("No speech detected — try again")
+                        _state.value = CaptureState.Error("No speech detected - try again")
                         return
                     }
 
@@ -71,10 +71,10 @@ class VoiceCaptureManager(private val context: Context) {
 
                 override fun onError(error: Int) {
                     val msg = when (error) {
-                        SpeechRecognizer.ERROR_NETWORK -> "Network error — check connection"
-                        SpeechRecognizer.ERROR_NO_MATCH -> "No speech detected — try again"
+                        SpeechRecognizer.ERROR_NETWORK -> "Network error - check connection"
+                        SpeechRecognizer.ERROR_NO_MATCH -> "No speech detected - try again"
                         SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Listening timed out"
-                        else -> "Voice capture failed — try again"
+                        else -> "Voice capture failed - try again"
                     }
                     _state.value = CaptureState.Error(msg)
                 }

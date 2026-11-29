@@ -1,5 +1,5 @@
 /**
- * CHIASMA Side Panel — Dark-first redesign (Raycast surface ladder).
+ * CHIASMA Side Panel - Dark-first redesign (Raycast surface ladder).
  *
  * Layout:
  *   Header (sticky): logo + stage pill
@@ -9,8 +9,8 @@
  * New in dark-first upgrade:
  * - BridgeStatus section: Raycast cmd-palette row hover pattern (Technique 6)
  * - Panel entrance animation: slide-in from right (Technique 3)
- * - Stage dot pulse: active on non-idle (Technique 4 — in StagePill)
- * - Friction glow: box-shadow on threshold (Technique 4 — in FrictionBar)
+ * - Stage dot pulse: active on non-idle (Technique 4 - in StagePill)
+ * - Friction glow: box-shadow on threshold (Technique 4 - in FrictionBar)
  */
 
 import { useSandboxState } from "./hooks/useSandboxState";
@@ -36,7 +36,7 @@ export function App() {
         <ContextCard packet={state.contextPacket} />
         <FrictionBar friction={state.friction} routing={state.routing} />
 
-        {/* Bridge status rows — Raycast cmd-palette hover pattern (Technique 6) */}
+        {/* Bridge status rows - Raycast cmd-palette hover pattern (Technique 6) */}
         <div className="card">
           <div className="card-label">Bridge status</div>
           <BridgeRow
@@ -80,7 +80,7 @@ export function App() {
   );
 }
 
-/** Raycast cmd-palette row — hover bg step-up, hairline divider (Technique 6). */
+/** Raycast cmd-palette row - hover bg step-up, hairline divider (Technique 6). */
 function BridgeRow({
   label,
   value,

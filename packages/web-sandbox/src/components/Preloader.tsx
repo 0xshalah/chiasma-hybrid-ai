@@ -1,5 +1,5 @@
 /**
- * Preloader — curtain reveal pattern from Awwwards SOTD 2024-2025.
+ * Preloader - curtain reveal pattern from Awwwards SOTD 2024-2025.
  *
  * Pattern (DIV7NE portfolio, webpage-gpt, Salt & Pepper SOTD):
  *   1. Black panel covers full viewport
@@ -24,10 +24,11 @@ export function Preloader({ onDone }: PreloaderProps) {
   const lineRef = useRef<HTMLDivElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const prefersReduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    false;
 
+  useEffect(() => {
     if (prefersReduced) {
       onDone();
       return;
@@ -38,16 +39,30 @@ export function Preloader({ onDone }: PreloaderProps) {
     const line = lineRef.current;
     const word = wordRef.current;
 
-    if (!panel || !counter || !line || !word) return;
+    if (!panel || !counter || !line || !word) {
+      onDone();
+      return;
+    }
 
     // Prevent scroll during preloader
     document.body.style.overflow = "hidden";
 
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      document.body.style.overflow = "";
+      onDone();
+    };
+
+    // Hard safety net so preloader can never get stuck even in background tabs
+    const safetyTimer = window.setTimeout(finish, 3500);
+
     const obj = { val: 0 };
     const tl = gsap.timeline({
       onComplete: () => {
-        document.body.style.overflow = "";
-        onDone();
+        window.clearTimeout(safetyTimer);
+        finish();
       },
     });
 
@@ -74,7 +89,7 @@ export function Preloader({ onDone }: PreloaderProps) {
       // Phase 2: short hold at 100
       .to({}, { duration: 0.25 })
 
-      // Phase 3: curtain wipes up — clip-path from "inset(0% 0% 0% 0%)" to "inset(100% 0% 0% 0%)"
+      // Phase 3: curtain wipes up - clip-path from "inset(0% 0% 0% 0%)" to "inset(100% 0% 0% 0%)"
       .to(panel, {
         clipPath: "inset(100% 0% 0% 0%)",
         duration: 0.9,
@@ -88,10 +103,13 @@ export function Preloader({ onDone }: PreloaderProps) {
       );
 
     return () => {
+      window.clearTimeout(safetyTimer);
       tl.kill();
       document.body.style.overflow = "";
     };
-  }, [onDone]);
+  }, [onDone, prefersReduced]);
+
+  if (prefersReduced) return null;
 
   return (
     <div

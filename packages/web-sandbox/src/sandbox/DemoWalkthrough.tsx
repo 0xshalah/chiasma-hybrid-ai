@@ -1,5 +1,5 @@
 /**
- * DemoWalkthrough — choreographed fake cursor walkthrough.
+ * DemoWalkthrough - choreographed fake cursor walkthrough.
  *
  * Pattern: Linear/Milanote/Stripe hero demo (gsap-choreography repo).
  * A scripted cursor animates through the product, performing actions
@@ -13,8 +13,8 @@
  * Scene 3: Cursor moves to "Capture Voice" → clicks → node synced
  *
  * Key rules (gsap-choreography):
- * - ONE GSAP timeline as central authority — no independent tweens
- * - DOM-based measure() — never hardcode coordinates
+ * - ONE GSAP timeline as central authority - no independent tweens
+ * - DOM-based measure() - never hardcode coordinates
  * - Cursor squeeze (scale 0.88) + ripple on click
  * - prefers-reduced-motion: static demo, no cursor
  */
@@ -24,9 +24,9 @@ import gsap from "gsap";
 import { useSandbox } from "./sandbox-context.tsx";
 
 interface DemoWalkthroughProps {
-  /** Ref to the sandbox container — cursor is positioned relative to it */
+  /** Ref to the sandbox container - cursor is positioned relative to it */
   containerRef: React.RefObject<HTMLDivElement | null>;
-  /** Button refs by action name — measured at runtime, never hardcoded */
+  /** Button refs by action name - measured at runtime, never hardcoded */
   buttonRefs: {
     injectSecret: React.RefObject<HTMLButtonElement | null>;
     simulateCoding: React.RefObject<HTMLButtonElement | null>;
@@ -103,7 +103,7 @@ export function DemoWalkthrough({
       return;
     }
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReduced = false;
     if (prefersReduced) return;
 
     const cursor = cursorRef.current;

@@ -1,5 +1,5 @@
 /**
- * Typed message bus — shared between content script, service worker, and side panel.
+ * Typed message bus - shared between content script, service worker, and side panel.
  */
 import type { ScrubResult, ContextPacket, FrictionScore, RoutingDecision } from "@chiasma/shared-core";
 
@@ -58,6 +58,6 @@ export async function writeState(patch: Partial<ExtensionState>): Promise<void> 
 
 export function sendToRuntime(msg: ChiasmaMessage): void {
   chrome.runtime.sendMessage(msg).catch(() => {
-    // Side panel may not be open — ignore connection errors
+    // Side panel may not be open - ignore connection errors
   });
 }

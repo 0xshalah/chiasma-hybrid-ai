@@ -1,16 +1,15 @@
 /**
- * Sandbox shared state — connects all 4 columns.
+ * Sandbox shared state - connects all 4 columns.
  *
- * Column 1 (Desktop Editor) writes text → Column 2 (Side Panel) scrubs PII
- * and distills context → Column 3 (Corpus Callosum) routes the decision →
- * Column 4 (Android Companion) captures and syncs context nodes.
- *
- * Uses @chiasma/shared-core for PII scrubbing, context distillation, and routing.
+ * Uses @chiasma/shared-core for PII scrubbing, context distillation, routing,
+ * real Chrome LanguageModel detection, and Firebase Hybrid Bridge when configured.
  */
 
 import {
   createContext,
   useContext,
+  useEffect,
+  useMemo,
   useReducer,
   type ReactNode,
 } from "react";
@@ -19,15 +18,15 @@ import {
   buildContextPacket,
   route,
   updateFriction,
-  decayFriction,
+  detectNanoCapability,
+  ChiasmaFirebaseBridge,
+  DEFAULT_REMOTE_CONFIG,
   type ScrubResult,
   type ContextPacket,
   type FrictionScore,
   type RoutingDecision,
   type ContextNode,
 } from "@chiasma/shared-core";
-
-// ── State ──
 
 interface SandboxState {
   editorText: string;
@@ -36,7 +35,10 @@ interface SandboxState {
   friction: FrictionScore;
   routing: RoutingDecision | null;
   threshold: number;
+  cloudModel: string;
   hasNano: boolean;
+  firebaseConnected: boolean;
+  cloudSynthesis: string | null;
   isOffline: boolean;
   pendingQueue: ContextNode[];
   syncedNodes: ContextNode[];
@@ -44,20 +46,21 @@ interface SandboxState {
 }
 
 const initialState: SandboxState = {
-  editorText: "// Start typing or click a preset below…",
+  editorText: "// Start typing or click a preset below...",
   scrubResult: { redacted: "", matches: [], hasPII: false },
   contextPacket: null,
   friction: { value: 0, trigger: "manual", timestamp: new Date().toISOString() },
   routing: null,
-  threshold: 0.75,
+  threshold: DEFAULT_REMOTE_CONFIG.frictionEscalationThreshold,
+  cloudModel: DEFAULT_REMOTE_CONFIG.cloudModel,
   hasNano: true,
+  firebaseConnected: false,
+  cloudSynthesis: null,
   isOffline: false,
   pendingQueue: [],
   syncedNodes: [],
   manualTrigger: false,
 };
-
-// ── Actions ──
 
 type Action =
   | { type: "SET_EDITOR_TEXT"; text: string }
@@ -69,9 +72,9 @@ type Action =
   | { type: "SCAN_WHITEBOARD" }
   | { type: "SYNC_QUEUE" }
   | { type: "MANUAL_TRIGGER" }
-  | { type: "CLEAR_MANUAL_TRIGGER" };
-
-// ── Preset texts ──
+  | { type: "CLEAR_MANUAL_TRIGGER" }
+  | { type: "HYDRATE_RUNTIME"; hasNano: boolean; threshold: number; cloudModel: string; firebaseConnected: boolean; syncedNodes?: ContextNode[] }
+  | { type: "SET_CLOUD_SYNTHESIS"; text: string | null };
 
 const SECRET_TEXT = `// User profile config
 const config = {
@@ -93,29 +96,40 @@ const CODING_TEXT = `function calculateFrictionScore(revisions, idleTime, contex
 }
 
 // TODO: figure out why the score keeps hitting 0.82
-// I've revised this 7 times now and I'm stuck…`;
+// I've revised this 7 times now and I'm stuck...`;
 
-// ── Reducer ──
+function buildConfig(state: SandboxState) {
+  return {
+    frictionEscalationThreshold: state.threshold,
+    cloudModel: state.cloudModel,
+    appCheckEnforced: true,
+  };
+}
 
 function reducer(state: SandboxState, action: Action): SandboxState {
   switch (action.type) {
+    case "HYDRATE_RUNTIME":
+      return {
+        ...state,
+        hasNano: action.hasNano,
+        threshold: action.threshold,
+        cloudModel: action.cloudModel,
+        firebaseConnected: action.firebaseConnected,
+        syncedNodes: action.syncedNodes && action.syncedNodes.length > 0 ? action.syncedNodes : state.syncedNodes,
+      };
+
+    case "SET_CLOUD_SYNTHESIS":
+      return { ...state, cloudSynthesis: action.text };
+
     case "SET_EDITOR_TEXT": {
       const text = action.text;
       const scrubResult = scrubPII(text);
-      const contextPacket = buildContextPacket(
-        scrubResult.redacted,
-        "editor.ts",
-        "web-sandbox",
-      );
+      const contextPacket = buildContextPacket(scrubResult.redacted, "editor.ts", "web-sandbox");
       const friction = updateFriction(state.friction, "text-revision");
       const routing = route({
         friction,
         device: { hasNano: state.hasNano },
-        config: {
-          frictionEscalationThreshold: state.threshold,
-          cloudModel: "gemini-2.0-flash",
-          appCheckEnforced: true,
-        },
+        config: buildConfig(state),
         manualTrigger: state.manualTrigger,
       });
       return { ...state, editorText: text, scrubResult, contextPacket, friction, routing };
@@ -123,20 +137,12 @@ function reducer(state: SandboxState, action: Action): SandboxState {
 
     case "INJECT_SECRET": {
       const scrubResult = scrubPII(SECRET_TEXT);
-      const contextPacket = buildContextPacket(
-        scrubResult.redacted,
-        "config.ts",
-        "web-sandbox",
-      );
+      const contextPacket = buildContextPacket(scrubResult.redacted, "config.ts", "web-sandbox");
       const friction = updateFriction(state.friction, "text-revision");
       const routing = route({
         friction,
         device: { hasNano: state.hasNano },
-        config: {
-          frictionEscalationThreshold: state.threshold,
-          cloudModel: "gemini-2.0-flash",
-          appCheckEnforced: true,
-        },
+        config: buildConfig(state),
         manualTrigger: state.manualTrigger,
       });
       return { ...state, editorText: SECRET_TEXT, scrubResult, contextPacket, friction, routing };
@@ -144,12 +150,7 @@ function reducer(state: SandboxState, action: Action): SandboxState {
 
     case "SIMULATE_CODING": {
       const scrubResult = scrubPII(CODING_TEXT);
-      const contextPacket = buildContextPacket(
-        scrubResult.redacted,
-        "friction.ts",
-        "web-sandbox",
-      );
-      // Simulate high friction (stuck on a problem)
+      const contextPacket = buildContextPacket(scrubResult.redacted, "friction.ts", "web-sandbox");
       const friction: FrictionScore = {
         value: 0.82,
         trigger: "idle-pause",
@@ -158,11 +159,7 @@ function reducer(state: SandboxState, action: Action): SandboxState {
       const routing = route({
         friction,
         device: { hasNano: state.hasNano },
-        config: {
-          frictionEscalationThreshold: state.threshold,
-          cloudModel: "gemini-2.0-flash",
-          appCheckEnforced: true,
-        },
+        config: buildConfig(state),
         manualTrigger: state.manualTrigger,
       });
       return { ...state, editorText: CODING_TEXT, scrubResult, contextPacket, friction, routing };
@@ -177,28 +174,23 @@ function reducer(state: SandboxState, action: Action): SandboxState {
       const routing = route({
         friction,
         device: { hasNano: state.hasNano },
-        config: {
-          frictionEscalationThreshold: state.threshold,
-          cloudModel: "gemini-2.0-flash",
-          appCheckEnforced: true,
-        },
+        config: buildConfig(state),
         manualTrigger: false,
       });
-      // Full reset: clear editor, PII feed, context packet, and routing too
       return {
         ...state,
-        editorText: "// Start typing or click a preset below…",
+        editorText: "// Start typing or click a preset below...",
         scrubResult: { redacted: "", matches: [], hasPII: false },
         contextPacket: null,
+        cloudSynthesis: null,
         friction,
         routing,
         manualTrigger: false,
       };
     }
 
-    case "TOGGLE_OFFLINE": {
+    case "TOGGLE_OFFLINE":
       return { ...state, isOffline: !state.isOffline };
-    }
 
     case "CAPTURE_VOICE": {
       const packet = buildContextPacket(
@@ -208,7 +200,7 @@ function reducer(state: SandboxState, action: Action): SandboxState {
       );
       const node: ContextNode = {
         id: crypto.randomUUID(),
-        userId: "demo-user",
+        userId: "chiasma-default-user",
         packet,
         hemisphere: "system1",
         surface: "android-app",
@@ -224,13 +216,13 @@ function reducer(state: SandboxState, action: Action): SandboxState {
 
     case "SCAN_WHITEBOARD": {
       const packet = buildContextPacket(
-        "Whiteboard scan: Architecture diagram showing System 1 → Corpus Callosum → System 2 routing flow with Firestore sync.",
+        "Whiteboard scan: Architecture diagram showing System 1 -> Corpus Callosum -> System 2 routing flow with Firestore sync.",
         "whiteboard-001",
         "android-app",
       );
       const node: ContextNode = {
         id: crypto.randomUUID(),
-        userId: "demo-user",
+        userId: "chiasma-default-user",
         packet,
         hemisphere: "system1",
         surface: "android-app",
@@ -261,11 +253,7 @@ function reducer(state: SandboxState, action: Action): SandboxState {
       const routing = route({
         friction: state.friction,
         device: { hasNano: state.hasNano },
-        config: {
-          frictionEscalationThreshold: state.threshold,
-          cloudModel: "gemini-2.0-flash",
-          appCheckEnforced: true,
-        },
+        config: buildConfig(state),
         manualTrigger: true,
       });
       return { ...state, manualTrigger: true, routing };
@@ -275,11 +263,7 @@ function reducer(state: SandboxState, action: Action): SandboxState {
       const routing = route({
         friction: state.friction,
         device: { hasNano: state.hasNano },
-        config: {
-          frictionEscalationThreshold: state.threshold,
-          cloudModel: "gemini-2.0-flash",
-          appCheckEnforced: true,
-        },
+        config: buildConfig(state),
         manualTrigger: false,
       });
       return { ...state, manualTrigger: false, routing };
@@ -290,8 +274,6 @@ function reducer(state: SandboxState, action: Action): SandboxState {
   }
 }
 
-// ── Context ──
-
 interface SandboxContextValue {
   state: SandboxState;
   dispatch: React.Dispatch<Action>;
@@ -301,6 +283,74 @@ const SandboxContext = createContext<SandboxContextValue | null>(null);
 
 export function SandboxProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
+
+  const firebaseBridge = useMemo(() => {
+    const env = import.meta.env as Record<string, string | undefined>;
+    return new ChiasmaFirebaseBridge({
+      apiKey: env.VITE_FIREBASE_API_KEY,
+      authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
+      projectId: env.VITE_FIREBASE_PROJECT_ID,
+      storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
+      messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+      appId: env.VITE_FIREBASE_APP_ID,
+      appCheckDebugToken: env.VITE_APP_CHECK_DEBUG_TOKEN,
+      recaptchaSiteKey: env.VITE_RECAPTCHA_SITE_KEY,
+      cloudModel: env.VITE_GEMINI_CLOUD_MODEL,
+    });
+  }, []);
+
+  // Hydrate real Chrome LanguageModel availability + Firebase Remote Config & Firestore
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const [nanoCap, remoteConfig, recentNodes] = await Promise.all([
+        detectNanoCapability(),
+        firebaseBridge.fetchRemoteConfig(),
+        firebaseBridge.isReady ? firebaseBridge.getRecentContextNodes("chiasma-default-user", 5) : Promise.resolve([]),
+      ]);
+      if (cancelled) return;
+      dispatch({
+        type: "HYDRATE_RUNTIME",
+        // Keep sandbox demo interactive even on browsers without Chrome Prompt API flags
+        hasNano: firebaseBridge.isReady ? nanoCap.hasNano : true,
+        threshold: remoteConfig.frictionEscalationThreshold,
+        cloudModel: remoteConfig.cloudModel,
+        firebaseConnected: firebaseBridge.isReady,
+        syncedNodes: recentNodes,
+      });
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [firebaseBridge]);
+
+  // Persist newly synced nodes to Firestore when Firebase is configured
+  useEffect(() => {
+    if (!firebaseBridge.isReady || state.isOffline || state.syncedNodes.length === 0) return;
+    const latest = state.syncedNodes[state.syncedNodes.length - 1];
+    firebaseBridge.saveContextNode(latest).catch(() => {});
+  }, [firebaseBridge, state.isOffline, state.syncedNodes]);
+
+  // Trigger real Firebase AI Logic System 2 synthesis when escalated & configured
+  useEffect(() => {
+    if (!firebaseBridge.isReady || state.routing?.hemisphere !== "system2" || !state.contextPacket) {
+      return;
+    }
+    let cancelled = false;
+    firebaseBridge
+      .synthesizeWithSystem2(state.contextPacket, state.syncedNodes, {
+        preferOnDevice: false,
+        cloudModel: state.cloudModel,
+      })
+      .then((res) => {
+        if (!cancelled) dispatch({ type: "SET_CLOUD_SYNTHESIS", text: res.text });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [firebaseBridge, state.routing?.hemisphere, state.contextPacket, state.syncedNodes, state.cloudModel]);
+
   return (
     <SandboxContext.Provider value={{ state, dispatch }}>
       {children}

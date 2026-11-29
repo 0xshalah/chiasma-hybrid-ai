@@ -17,7 +17,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * AND-03: SyncWorker — pending → Firestore → delete.
+ * AND-03: SyncWorker - pending → Firestore → delete.
  *
  * Tests the sync business logic as a pure function (no Android runtime needed).
  * Verifies:
@@ -126,7 +126,7 @@ enum class SyncResult { SUCCESS, RETRY }
 
 /**
  * Pure sync function extracted from SyncWorker.doWork for unit testability.
- * Takes a DAO and repository directly — no Android runtime dependencies.
+ * Takes a DAO and repository directly - no Android runtime dependencies.
  */
 suspend fun syncPendingNodes(dao: PendingNodeDao, repository: FirestoreRepository): SyncResult {
     val pending = dao.getAll().first()

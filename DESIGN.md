@@ -2,41 +2,41 @@
 version: "1.0"
 name: CHIASMA
 description: >
-  Warm Swiss Editorial & Calm Paper design system for CHIASMA — a Bicameral
+  Warm Swiss Editorial & Calm Paper design system for CHIASMA - a Bicameral
   Cognitive Co-Pilot that splits AI into on-device System 1 (Gemini Nano 4)
   and cloud System 2 (Cloud Gemini). Three surfaces share one visual language:
   a Chrome Extension Side Panel (360px), an Android Companion App (Jetpack
   Compose), and a SaaS Landing Page & Live Ecosystem Sandbox (Firebase Hosting).
-  The feel is research software: mature, calm, clear, release-ready — never a
+  The feel is research software: mature, calm, clear, release-ready - never a
   dark-hacker terminal cliché.
 
 colors:
   # ── Surface ──
-  canvas: "#F6F4F0"        # Warm Alabaster — page background
-  surface: "#FFFFFF"        # Crisp Ivory — cards, panels, inputs
-  surface-raised: "#FAF8F4" # Alabaster lifted one step — nested containers
-  hairline: "#E5E2DC"       # Architectural border — 1px structural lines
+  canvas: "#F6F4F0"        # Warm Alabaster - page background
+  surface: "#FFFFFF"        # Crisp Ivory - cards, panels, inputs
+  surface-raised: "#FAF8F4" # Alabaster lifted one step - nested containers
+  hairline: "#E5E2DC"       # Architectural border - 1px structural lines
 
   # ── Text ──
-  ink: "#161615"            # Charcoal Ink — primary text, headlines
-  ink-secondary: "#575550"  # Muted Slate — captions, metadata, descriptions
-  ink-muted: "#8A8580"      # Faded Slate — placeholder text, disabled labels
+  ink: "#161615"            # Charcoal Ink - primary text, headlines
+  ink-secondary: "#575550"  # Muted Slate - captions, metadata, descriptions
+  ink-muted: "#8A8580"      # Faded Slate - placeholder text, disabled labels
 
-  # ── System 1 — On-Device / Subconscious / Calm ──
-  system1: "#3D5A45"        # Sage Olive — local processing, sync-safe, offline
-  system1-soft: "#E6EDE8"   # Sage Olive tint — System 1 card backgrounds
-  system1-ink: "#2A4132"    # Deep Sage — text on system1-soft surfaces
+  # ── System 1 - On-Device / Subconscious / Calm ──
+  system1: "#3D5A45"        # Sage Olive - local processing, sync-safe, offline
+  system1-soft: "#E6EDE8"   # Sage Olive tint - System 1 card backgrounds
+  system1-ink: "#2A4132"    # Deep Sage - text on system1-soft surfaces
 
-  # ── System 2 — Cloud / Conscious / Action ──
-  system2: "#D95D39"        # Burnt Terracotta — cloud escalation, scan trigger, PII warning
-  system2-soft: "#F9EAE5"   # Burnt Terracotta tint — System 2 card backgrounds
-  system2-ink: "#A03E22"    # Deep Terracotta — text on system2-soft surfaces
+  # ── System 2 - Cloud / Conscious / Action ──
+  system2: "#D95D39"        # Burnt Terracotta - cloud escalation, scan trigger, PII warning
+  system2-soft: "#F9EAE5"   # Burnt Terracotta tint - System 2 card backgrounds
+  system2-ink: "#A03E22"    # Deep Terracotta - text on system2-soft surfaces
 
   # ── Semantic ──
   on-system1: "#FFFFFF"     # Text/buttons on Sage Olive fills
   on-system2: "#FFFFFF"     # Text/buttons on Burnt Terracotta fills
-  redacted: "#D95D39"       # [REDACTED_PII] badge text — same as system2
-  redacted-bg: "#F9EAE5"    # [REDACTED_PII] badge background — same as system2-soft
+  redacted: "#D95D39"       # [REDACTED_PII] badge text - same as system2
+  redacted-bg: "#F9EAE5"    # [REDACTED_PII] badge background - same as system2-soft
 
   # ── Code & Telemetry ──
   code-bg: "#F0EDE7"        # Warm code block background
@@ -426,53 +426,53 @@ components:
 
 ## Overview
 
-CHIASMA feels like research software that happens to have an AI inside. The surface is a warm, paper-like canvas (`#F6F4F0`) — not white, not grey, but alabaster with a touch of warmth that reads as calm paper stock. Cards lift one step to crisp ivory (`#FFFFFF`), separated from the canvas by 1px architectural hairlines (`#E5E2DC`) rather than shadows. The page never shouts: depth is tonal, elevation is quiet, and the only saturated colour appears when something needs attention.
+CHIASMA feels like research software that happens to have an AI inside. The surface is a warm, paper-like canvas (`#F6F4F0`) - not white, not grey, but alabaster with a touch of warmth that reads as calm paper stock. Cards lift one step to crisp ivory (`#FFFFFF`), separated from the canvas by 1px architectural hairlines (`#E5E2DC`) rather than shadows. The page never shouts: depth is tonal, elevation is quiet, and the only saturated colour appears when something needs attention.
 
 Two semantic colours carry the bicameral identity:
 
-- **System 1 — Sage Olive (`#3D5A45`):** The calm, local, on-device hemisphere. Sage Olive appears when Gemini Nano 4 is processing locally, when sync is safe, and when the offline queue is active. Its tint (`#E6EDE8`) fills System 1 cards with a muted green-grey warmth that reads as "working quietly in the background."
-- **System 2 — Burnt Terracotta (`#D95D39`):** The active, cloud, conscious hemisphere. Terracotta appears when cloud reasoning escalates, when a multimodal scan triggers, and when the PII Scrubber redacts sensitive data (`[REDACTED_PII]`). Its tint (`#F9EAE5`) fills System 2 cards with a warm warning glow.
+- **System 1 - Sage Olive (`#3D5A45`):** The calm, local, on-device hemisphere. Sage Olive appears when Gemini Nano 4 is processing locally, when sync is safe, and when the offline queue is active. Its tint (`#E6EDE8`) fills System 1 cards with a muted green-grey warmth that reads as "working quietly in the background."
+- **System 2 - Burnt Terracotta (`#D95D39`):** The active, cloud, conscious hemisphere. Terracotta appears when cloud reasoning escalates, when a multimodal scan triggers, and when the PII Scrubber redacts sensitive data (`[REDACTED_PII]`). Its tint (`#F9EAE5`) fills System 2 cards with a warm warning glow.
 
-Typography runs in three voices. Editorial serif headlines (Instrument Serif / Newsreader) carry authority and humanism — they make the landing page read like a research journal, not a SaaS template. Geometric sans-serif body (Plus Jakarta Sans) handles UI, body copy, and navigation with high readability. Telemetry and code (JetBrains Mono) renders latency metrics, friction scores, and context packet JSON with tabular numerals so numbers never jump.
+Typography runs in three voices. Editorial serif headlines (Instrument Serif / Newsreader) carry authority and humanism - they make the landing page read like a research journal, not a SaaS template. Geometric sans-serif body (Plus Jakarta Sans) handles UI, body copy, and navigation with high readability. Telemetry and code (JetBrains Mono) renders latency metrics, friction scores, and context packet JSON with tabular numerals so numbers never jump.
 
 **Key characteristics:**
-- A warm paper canvas with tonal depth — never a flat white or dark terminal.
+- A warm paper canvas with tonal depth - never a flat white or dark terminal.
 - Two semantic colours map to two AI hemispheres: Sage Olive (calm/local) and Burnt Terracotta (active/cloud).
 - Editorial serif for headlines, geometric sans for UI, monospace for telemetry.
-- 1px architectural hairlines separate surfaces — shadows are whisper-thin and rare.
+- 1px architectural hairlines separate surfaces - shadows are whisper-thin and rare.
 - The 360px Side Panel and the 4-column Live Sandbox share the same component vocabulary, scaled to fit.
 - Every status, badge, and metric uses the same pill, card, and gauge primitives across all three surfaces.
 
 ## Colors
 
 ### Surface
-- **Canvas** (`{colors.canvas}` — #F6F4F0): Warm Alabaster. The page background on every surface — landing page, sandbox, side panel, Android app.
-- **Surface** (`{colors.surface}` — #FFFFFF): Crisp Ivory. Cards, panels, inputs, and code editors sit one step above the canvas.
-- **Surface Raised** (`{colors.surface-raised}` — #FAF8F4): Alabaster lifted a whisper. Used for nested containers, preset buttons, and context nodes that sit inside a card but need their own fill.
-- **Hairline** (`{colors.hairline}` — #E5E2DC): The architectural border. Every 1px line that separates cards, rows, and sections. Warm, not grey.
+- **Canvas** (`{colors.canvas}` - #F6F4F0): Warm Alabaster. The page background on every surface - landing page, sandbox, side panel, Android app.
+- **Surface** (`{colors.surface}` - #FFFFFF): Crisp Ivory. Cards, panels, inputs, and code editors sit one step above the canvas.
+- **Surface Raised** (`{colors.surface-raised}` - #FAF8F4): Alabaster lifted a whisper. Used for nested containers, preset buttons, and context nodes that sit inside a card but need their own fill.
+- **Hairline** (`{colors.hairline}` - #E5E2DC): The architectural border. Every 1px line that separates cards, rows, and sections. Warm, not grey.
 
 ### Text
-- **Ink** (`{colors.ink}` — #161615): Charcoal Ink. Headlines, primary body text, and labels on light surfaces. Near-black with a warm undertone.
-- **Ink Secondary** (`{colors.ink-secondary}` — #575550): Muted Slate. Captions, descriptions, metadata, and secondary navigation text.
-- **Ink Muted** (`{colors.ink-muted}` — #8A8580): Faded Slate. Placeholder text in inputs, disabled labels, and de-emphasised telemetry labels.
+- **Ink** (`{colors.ink}` - #161615): Charcoal Ink. Headlines, primary body text, and labels on light surfaces. Near-black with a warm undertone.
+- **Ink Secondary** (`{colors.ink-secondary}` - #575550): Muted Slate. Captions, descriptions, metadata, and secondary navigation text.
+- **Ink Muted** (`{colors.ink-muted}` - #8A8580): Faded Slate. Placeholder text in inputs, disabled labels, and de-emphasised telemetry labels.
 
-### System 1 — On-Device / Calm
-- **System 1** (`{colors.system1}` — #3D5A45): Sage Olive. The primary action colour for local processing. Fills the "Distill Context" button, the sync-safe indicator, and the offline-mode badge.
-- **System 1 Soft** (`{colors.system1-soft}` — #E6EDE8): Sage Olive tint. Background for System 1 context cards — the "local processing" card, the friction gauge when below threshold, and the offline queue badge.
-- **System 1 Ink** (`{colors.system1-ink}` — #2A4132): Deep Sage. Text on system1-soft surfaces. Dark enough for WCAG AA at 14px+.
+### System 1 - On-Device / Calm
+- **System 1** (`{colors.system1}` - #3D5A45): Sage Olive. The primary action colour for local processing. Fills the "Distill Context" button, the sync-safe indicator, and the offline-mode badge.
+- **System 1 Soft** (`{colors.system1-soft}` - #E6EDE8): Sage Olive tint. Background for System 1 context cards - the "local processing" card, the friction gauge when below threshold, and the offline queue badge.
+- **System 1 Ink** (`{colors.system1-ink}` - #2A4132): Deep Sage. Text on system1-soft surfaces. Dark enough for WCAG AA at 14px+.
 
-### System 2 — Cloud / Action
-- **System 2** (`{colors.system2}` — #D95D39): Burnt Terracotta. The escalation colour. Fills the "Escalate to Cloud" button, the scan trigger, and the PII warning badge text. Appears on friction bars when the score exceeds threshold.
-- **System 2 Soft** (`{colors.system2-soft}` — #F9EAE5): Burnt Terracotta tint. Background for System 2 synthesis cards, PII scrubber feed highlights, and the friction gauge when above threshold.
-- **System 2 Ink** (`{colors.system2-ink}` — #A03E22): Deep Terracotta. Text on system2-soft surfaces. Dark enough for WCAG AA at 14px+.
+### System 2 - Cloud / Action
+- **System 2** (`{colors.system2}` - #D95D39): Burnt Terracotta. The escalation colour. Fills the "Escalate to Cloud" button, the scan trigger, and the PII warning badge text. Appears on friction bars when the score exceeds threshold.
+- **System 2 Soft** (`{colors.system2-soft}` - #F9EAE5): Burnt Terracotta tint. Background for System 2 synthesis cards, PII scrubber feed highlights, and the friction gauge when above threshold.
+- **System 2 Ink** (`{colors.system2-ink}` - #A03E22): Deep Terracotta. Text on system2-soft surfaces. Dark enough for WCAG AA at 14px+.
 
 ### Code & Telemetry
-- **Code Background** (`{colors.code-bg}` — #F0EDE7): Warm code block background. Not a dark terminal — a warm paper-tinted surface for code editors and JSON displays.
-- **Code Ink** (`{colors.code-ink}` — #3A3733): Warm dark text for code. Lighter than ink for a softer code reading experience.
+- **Code Background** (`{colors.code-bg}` - #F0EDE7): Warm code block background. Not a dark terminal - a warm paper-tinted surface for code editors and JSON displays.
+- **Code Ink** (`{colors.code-ink}` - #3A3733): Warm dark text for code. Lighter than ink for a softer code reading experience.
 
 ### Semantic
-- **Redacted** (`{colors.redacted}` — #D95D39): The `[REDACTED_PII]` badge text colour. Same as system2 because PII redaction is a System 2 alert.
-- **Redacted Background** (`{colors.redacted-bg}` — #F9EAE5): The `[REDACTED_PII]` badge background.
+- **Redacted** (`{colors.redacted}` - #D95D39): The `[REDACTED_PII]` badge text colour. Same as system2 because PII redaction is a System 2 alert.
+- **Redacted Background** (`{colors.redacted-bg}` - #F9EAE5): The `[REDACTED_PII]` badge background.
 
 ## Typography
 
@@ -480,9 +480,9 @@ Typography runs in three voices. Editorial serif headlines (Instrument Serif / N
 
 Three families, three roles:
 
-1. **Instrument Serif** (with Newsreader as fallback) — the editorial display face. Used for hero headlines, section titles, and card headings. Weight 400 only: the serif's character comes from its letterform, not from bold weight.
-2. **Plus Jakarta Sans** — the geometric sans for UI, body, and navigation. Weights 400–600. Carries all interactive text, body copy, and metadata.
-3. **JetBrains Mono** — the monospace for telemetry, code, and metrics. Uses `font-variant-numeric: tabular-nums` so latency numbers, friction scores, and token counts never shift width as they update.
+1. **Instrument Serif** (with Newsreader as fallback) - the editorial display face. Used for hero headlines, section titles, and card headings. Weight 400 only: the serif's character comes from its letterform, not from bold weight.
+2. **Plus Jakarta Sans** - the geometric sans for UI, body, and navigation. Weights 400–600. Carries all interactive text, body copy, and metadata.
+3. **JetBrains Mono** - the monospace for telemetry, code, and metrics. Uses `font-variant-numeric: tabular-nums` so latency numbers, friction scores, and token counts never shift width as they update.
 
 ### Hierarchy
 
@@ -525,7 +525,7 @@ Load via Google Fonts or self-host. Instrument Serif and Plus Jakarta Sans are o
 - **Side Panel**: fixed 360px width. Content stacks vertically with `{spacing.panel-gap}` (12px) between cards.
 
 ### Whitespace Philosophy
-Generous vertical space gives every section a calm, gallery-like pace. Cards rely on fill colour and 1px hairlines to separate from the canvas — shadows are whisper-thin (4–8% ink opacity) and reserved for raised elements like the sandbox columns and overlay drawers.
+Generous vertical space gives every section a calm, gallery-like pace. Cards rely on fill colour and 1px hairlines to separate from the canvas - shadows are whisper-thin (4–8% ink opacity) and reserved for raised elements like the sandbox columns and overlay drawers.
 
 ### Responsive Strategy
 
@@ -538,7 +538,7 @@ Generous vertical space gives every section a calm, gallery-like pace. Cards rel
 | Mobile | < 768px | Single column; sandbox stacks; side panel unchanged (already 360px) |
 
 #### Side Panel
-The Chrome Extension Side Panel is always 360px. It does not respond to breakpoints — the panel width is fixed by Chrome. Internal elements use the spacing and component tokens defined here.
+The Chrome Extension Side Panel is always 360px. It does not respond to breakpoints - the panel width is fixed by Chrome. Internal elements use the spacing and component tokens defined here.
 
 #### Android App
 Jetpack Compose mirrors the side panel's component vocabulary. The Android frame uses the same card, badge, and gauge primitives, adapted to Material 3 where the platform requires (e.g., `Modifier.clip` for rounded corners).
@@ -550,10 +550,10 @@ Buttons are 36px tall on desktop. On touch surfaces (Android, tablet sandbox), p
 
 | Level | Treatment | Use |
 |---|---|---|
-| 0 — Flat | No shadow; separated by fill + 1px hairline | Canvas, cards on canvas, side panel cards |
-| 1 — Card | `0 1px 2px rgba(22, 22, 21, 0.04)` | Sandbox columns, raised context cards |
-| 2 — Raised | `0 2px 8px rgba(22, 22, 21, 0.06)` | Hover state on interactive cards |
-| 3 — Overlay | `0 4px 16px rgba(22, 22, 21, 0.08)` | System 2 synthesis drawer, modals |
+| 0 - Flat | No shadow; separated by fill + 1px hairline | Canvas, cards on canvas, side panel cards |
+| 1 - Card | `0 1px 2px rgba(22, 22, 21, 0.04)` | Sandbox columns, raised context cards |
+| 2 - Raised | `0 2px 8px rgba(22, 22, 21, 0.06)` | Hover state on interactive cards |
+| 3 - Overlay | `0 4px 16px rgba(22, 22, 21, 0.08)` | System 2 synthesis drawer, modals |
 
 Depth is almost entirely tonal. Shadows are warm (based on ink `#161615`, never pure black), whisper-thin, and rare. The 1px hairline does most of the separation work.
 
@@ -572,7 +572,7 @@ Depth is almost entirely tonal. Shadows are warm (based on ink `#161615`, never 
 
 ### Geometry Principles
 - Corners are gentle, not sharp. The warm Swiss editorial feel comes from 8–12px radii on most surfaces.
-- Pills are reserved for status indicators and badges — never for primary buttons.
+- Pills are reserved for status indicators and badges - never for primary buttons.
 - The Android frame uses a 16px radius and a 2px ink border to visually frame the mobile companion.
 
 ## Components
@@ -581,9 +581,9 @@ Depth is almost entirely tonal. Shadows are warm (based on ink `#161615`, never 
 
 **`side-panel`**: The root container. Canvas background, 16px horizontal padding, 12px gap between cards. Content stacks vertically: status header → PII scrubber feed → distilled context card → friction gauge → System 2 synthesis drawer (collapsed by default).
 
-**`status-pill-system1`**: A Sage Olive pill showing "System 1 — On-Device" when Gemini Nano 4 is active. Background `{colors.system1-soft}`, text `{colors.system1}`, 1px Sage Olive border, 12px font, pill radius.
+**`status-pill-system1`**: A Sage Olive pill showing "System 1 - On-Device" when Gemini Nano 4 is active. Background `{colors.system1-soft}`, text `{colors.system1}`, 1px Sage Olive border, 12px font, pill radius.
 
-**`status-pill-system2`**: A Burnt Terracotta pill showing "System 2 — Cloud" when cloud reasoning is active. Background `{colors.system2-soft}`, text `{colors.system2}`, 1px Terracotta border.
+**`status-pill-system2`**: A Burnt Terracotta pill showing "System 2 - Cloud" when cloud reasoning is active. Background `{colors.system2-soft}`, text `{colors.system2}`, 1px Terracotta border.
 
 **`status-pill-idle`**: A neutral pill showing "Idle" or "Waiting". Surface-raised background, ink-secondary text, hairline border.
 
@@ -633,7 +633,7 @@ Depth is almost entirely tonal. Shadows are warm (based on ink `#161615`, never 
 
 ### Landing Page
 
-**`hero-section`**: Canvas background, display-hero typography, 120px × 80px padding. Centered headline, lead subtitle, and a `button-primary` CTA. The hero never uses a gradient or image — the serif headline on warm alabaster is the statement.
+**`hero-section`**: Canvas background, display-hero typography, 120px × 80px padding. Centered headline, lead subtitle, and a `button-primary` CTA. The hero never uses a gradient or image - the serif headline on warm alabaster is the statement.
 
 **`architecture-column`**: One of the three "Split-Brain Architecture" columns. Surface background, 12px radius, 24px padding, hairline border. Left column is System 1 (Sage Olive accent), centre is the Corpus Callosum bridge (ink accent), right is System 2 (Terracotta accent).
 

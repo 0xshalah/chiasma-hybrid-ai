@@ -1,10 +1,10 @@
 /**
- * Hero — Awwwards 2025 full stack.
+ * Hero - Awwwards 2025 full stack.
  *
  * Techniques:
- * 1. GPU particle field (HeroCanvas) — mouse repulsion, scroll dispersion
+ * 1. GPU particle field (HeroCanvas) - mouse repulsion, scroll dispersion
  * 2. SplitText CHAR reveal on page load (after preloader exits)
- * 3. Pinned scroll-story — hero pins for 3 viewports, scenes crossfade:
+ * 3. Pinned scroll-story - hero pins for 3 viewports, scenes crossfade:
  *      Scene 0 "On-Device"  → Scene 1 "PII Scrubbed"  → Scene 2 "Cloud Wakes"
  * 4. MagneticBtn elastic on CTA
  *
@@ -23,7 +23,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const SCENES = [
   {
-    pill: { label: "System 1 — On-Device", cls: "pill-system1" },
+    pill: { label: "System 1 - On-Device", cls: "pill-system1" },
     headline: ["Split-Brain AI that keeps", "secrets on your device."],
     sub: "Gemini Nano 4 runs locally at $0 cost. It distills context and scrubs PII before anything ever touches the network.",
     metric: { value: "$0", label: "on-device cost" },
@@ -31,11 +31,11 @@ const SCENES = [
   {
     pill: { label: "PII Scrubbing active", cls: "pill-stage-scrubbing" },
     headline: ["Nine pattern types.", "Zero secrets transmitted."],
-    sub: "Stripe keys, AWS creds, emails, JWT, PEM — all replaced with [REDACTED_PII] inside the ≤300-token context packet.",
+    sub: "Stripe keys, AWS creds, emails, JWT, PEM - all replaced with [REDACTED_PII] inside the ≤300-token context packet.",
     metric: { value: "9", label: "PII pattern types" },
   },
   {
-    pill: { label: "System 2 — Cloud", cls: "pill-system2" },
+    pill: { label: "System 2 - Cloud", cls: "pill-system2" },
     headline: ["Cloud wakes only when", "friction exceeds 0.75."],
     sub: "When the Corpus Callosum detects a blocked coding flow, it escalates the scrubbed packet to Cloud Gemini for deep synthesis.",
     metric: { value: "0.75", label: "escalation threshold" },
@@ -56,7 +56,7 @@ export function Hero() {
 
   useEffect(() => {
     const prefersReduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      false;
 
     const outer = outerRef.current;
     const sticky = stickyRef.current;
@@ -183,7 +183,7 @@ export function Hero() {
             width: "100%",
           }}
         >
-          {/* Scroll-hint — subtle, fades out after scene 0 */}
+          {/* Scroll-hint - subtle, fades out after scene 0 */}
           <div
             ref={scene0Ref}
             style={{
@@ -215,11 +215,11 @@ export function Hero() {
             }}
           >
             <span ref={pillRef} className="pill pill-system1">
-              System 1 — On-Device
+              System 1 - On-Device
             </span>
           </div>
 
-          {/* Headline — opacity starts at 1 so it's never stuck invisible
+          {/* Headline - opacity starts at 1 so it's never stuck invisible
                if GSAP timeline fires while App wrapper is still fading in.
                SplitText sets individual chars to opacity:0 immediately. */}
           <h1

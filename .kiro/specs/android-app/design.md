@@ -1,4 +1,4 @@
-# Design — CHIASMA Android App
+# Design - CHIASMA Android App
 
 **Status:** APPROVED (auto-approved per user directive 2026-11-15)
 **Phase:** 5
@@ -20,7 +20,7 @@ packages/android-app/
 ├── settings.gradle.kts
 ├── app/
 │   ├── build.gradle.kts              ← app module (minSdk 34, Firebase, Room, AICore)
-│   ├── google-services.json          ← (gitignored — user adds their own)
+│   ├── google-services.json          ← (gitignored - user adds their own)
 │   └── src/main/
 │       ├── AndroidManifest.xml
 │       ├── java/com/chiasma/app/
@@ -158,11 +158,11 @@ interface PendingNodeDao {
 ├─────────────────────────────┤
 │  Friction: 0.42             │  ← FrictionBar (green, below threshold)
 │  [████░░░░│░░░░░░░░░░░] 0.75│
-│  Routed to System 1 — Local │
+│  Routed to System 1 - Local │
 ├─────────────────────────────┤
 │  Recent context (5 nodes)   │
 │  ┌────────────────────────┐ │
-│  │ 🌐 GitHub — code.ts   │ │  ← ContextNodeCard (chrome-extension)
+│  │ 🌐 GitHub - code.ts   │ │  ← ContextNodeCard (chrome-extension)
 │  │ "function getUserById…"│ │
 │  │ 28 tokens · 2m ago     │ │
 │  └────────────────────────┘ │
@@ -247,10 +247,10 @@ dependencies {
 
 | Error | User sees |
 |---|---|
-| Nano unavailable | Stage pill = "System 1 — Limited" (amber), skip local distillation |
-| STT fails | "Voice capture failed — try again" snackbar, discard audio |
+| Nano unavailable | Stage pill = "System 1 - Limited" (amber), skip local distillation |
+| STT fails | "Voice capture failed - try again" snackbar, discard audio |
 | Firestore write fails | Node stays in pendingQueue, badge increments |
-| OCR returns no text | "No text detected — try better lighting" snackbar |
+| OCR returns no text | "No text detected - try better lighting" snackbar |
 | App Check fails | Firestore write blocked, error logged, user sees "Sync unavailable" |
 
 ---
@@ -261,9 +261,9 @@ dependencies {
 
 | ID | What |
 |---|---|
-| AND-01 | `PiiScrubber.scrub()` — 9 patterns, matches Kotlin output to TypeScript output |
-| AND-02 | `ContextPacketBuilder.build()` — tokenCount ≤ 300, entity extraction |
-| AND-03 | `SyncWorker` — pending nodes → Firestore write, then delete from Room |
+| AND-01 | `PiiScrubber.scrub()` - 9 patterns, matches Kotlin output to TypeScript output |
+| AND-02 | `ContextPacketBuilder.build()` - tokenCount ≤ 300, entity extraction |
+| AND-03 | `SyncWorker` - pending nodes → Firestore write, then delete from Room |
 | AND-04 | `PiiScrubber` runs before every `FirestoreRepository.saveContextNode()` call |
 
 ### Manual regression checklist
@@ -278,7 +278,7 @@ dependencies {
 ## Constraints
 
 - min SDK 34 (Android 14), target SDK 35
-- PiiScrubber must run before EVERY Firestore write — no exceptions
+- PiiScrubber must run before EVERY Firestore write - no exceptions
 - NO raw PII in Firestore, Room, or logs
 - APK size < 15MB (ML Kit model downloaded on demand)
 - Compose-only UI, no XML layouts

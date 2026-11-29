@@ -1,5 +1,5 @@
 /**
- * ErrorBoundary — impeccable H9 (Error Recovery).
+ * ErrorBoundary - impeccable H9 (Error Recovery).
  * Wraps the whole app; catches render-time JS errors and shows a recovery UI
  * instead of a blank white screen.
  */
@@ -69,7 +69,7 @@ export class ErrorBoundary extends Component<Props, State> {
               marginBottom: "var(--sp-2xl)",
             }}
           >
-            The sandbox encountered an unexpected error. Your data was not sent anywhere — CHIASMA keeps everything on your device.
+            The sandbox encountered an unexpected error. Your data was not sent anywhere - CHIASMA keeps everything on your device.
           </p>
           <div
             style={{

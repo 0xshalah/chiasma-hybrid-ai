@@ -1,5 +1,5 @@
 /**
- * Column 2 — Chrome Side Panel (360px).
+ * Column 2 - Chrome Side Panel (360px).
  * Shows the live PII Scrubber feed, the Distilled Context Card,
  * and the System 2 Synthesis drawer.
  */
@@ -35,7 +35,7 @@ export function SidePanel() {
         Chrome Side Panel · 360px
       </div>
 
-      {/* Status header — stage pill pattern from cursor DESIGN.md */}
+      {/* Status header - stage pill pattern from cursor DESIGN.md */}
       <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-sm)" }}>
         <StagePill stage={stage} />
         {state.scrubResult.hasPII && (
@@ -145,7 +145,7 @@ export function SidePanel() {
               ? "Manual cloud escalation triggered. Analyzing context packet with last 5 nodes from Firestore…"
               : state.routing?.reason === "above-threshold"
                 ? "Friction exceeded threshold. Cloud reasoning engaged for deeper synthesis."
-                : "Gemini Nano 4 unavailable — falling back to cloud reasoning."}
+                : "Gemini Nano 4 unavailable - falling back to cloud reasoning."}
           </p>
           {/* P2 fix: reassurance that PII was already scrubbed before this packet left the device */}
           <p style={{
@@ -157,7 +157,7 @@ export function SidePanel() {
             borderRadius: "var(--r-xs)",
             padding: "4px 8px",
           }}>
-            PII scrubbed before sending — only the sanitized ≤300-token packet was transmitted.
+            PII scrubbed before sending - only the sanitized ≤300-token packet was transmitted.
           </p>
         </div>
       )}

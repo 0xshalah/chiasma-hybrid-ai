@@ -1,4 +1,4 @@
-# Design — CHIASMA Chrome Extension
+# Design - CHIASMA Chrome Extension
 
 **Status:** APPROVED (auto-approved per user directive 2026-11-15)
 **Phase:** 4
@@ -85,7 +85,7 @@ State lives in `chrome.storage.local`. `useSandboxState` hook:
 3. Listens to `chrome.storage.onChanged` for instant updates (secondary)
 4. Returns typed state + `escalate()` action
 
-> **NOTE (learned from bug 2026-11-15):** `chrome.runtime.sendMessage` from a service worker CANNOT reach a side panel — side panel is not a tab and does not receive broadcast messages. Always use `chrome.storage.local` as the state bus between SW and side panel.
+> **NOTE (learned from bug 2026-11-15):** `chrome.runtime.sendMessage` from a service worker CANNOT reach a side panel - side panel is not a tab and does not receive broadcast messages. Always use `chrome.storage.local` as the state bus between SW and side panel.
 
 ## Data Model
 
@@ -109,7 +109,7 @@ interface ExtensionState {
 - Uses same Firebase project as web-sandbox (same `.env` vars)
 - In extension, env vars baked at build time via `vite define`
 - Cloud escalation calls a Firebase HTTP callable function (or direct Gemini API via AI Logic)
-- No Firebase SDK bundled in extension (too heavy) — raw `fetch` to AI Logic REST endpoint
+- No Firebase SDK bundled in extension (too heavy) - raw `fetch` to AI Logic REST endpoint
 
 ## Error Handling
 
@@ -117,15 +117,15 @@ interface ExtensionState {
 |---|---|
 | Scrub fails | "PII check unavailable" in feed, yellow border |
 | Context build fails | "Could not distill context" in packet card |
-| Cloud escalation fails | "Cloud reasoning unavailable — try again" in synthesis card |
+| Cloud escalation fails | "Cloud reasoning unavailable - try again" in synthesis card |
 | Network offline | Synthesis card shows offline state, escalate button disabled |
 
 ## Testing Strategy
 
 ### Unit tests (vitest, no Chrome APIs needed)
-- `scrubPII()` — 9 PII types, regression for each pattern
-- `buildContextPacket()` — token count ≤ 300, entity extraction
-- `route()` — 4 decision paths (manual, no-nano, above-threshold, below-threshold)
+- `scrubPII()` - 9 PII types, regression for each pattern
+- `buildContextPacket()` - token count ≤ 300, entity extraction
+- `route()` - 4 decision paths (manual, no-nano, above-threshold, below-threshold)
 
 ### Integration tests (vitest + chrome-mock)
 
@@ -152,7 +152,7 @@ Chrome extension APIs (`chrome.storage`, `chrome.runtime`, `chrome.sidePanel`) h
 3. Go to any page, type `sk_live_test123abcdef` in a textarea
 4. **Within 1 second:** PII feed shows `[REDACTED_PII]`, stage pill shows "Scrubbing PII"
 5. **Within 2 seconds:** Friction bar updates, stage shows routing decision
-6. Click "Escalate to Cloud" — synthesis card shows either result or graceful error (never blank)
+6. Click "Escalate to Cloud" - synthesis card shows either result or graceful error (never blank)
 
 ### Build check
 - `vite build` exits 0, bundle < 500KB total

@@ -1,3 +1,4 @@
+import { vi } from "vitest";
 /**
  * Minimal chrome.* API mock for integration tests.
  *

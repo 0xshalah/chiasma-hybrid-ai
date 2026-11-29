@@ -1,5 +1,5 @@
 /**
- * deploy-pages.js — Deploy dist/ to gh-pages branch via GitHub Git Data API.
+ * deploy-pages.js - Deploy dist/ to gh-pages branch via GitHub Git Data API.
  * No workflow scope needed. Reads token from gh CLI.
  */
 const { execSync } = require("child_process");
@@ -96,7 +96,7 @@ async function main() {
   // 4. Create commit
   console.log("Creating commit...");
   const commit = await api("POST", `/repos/${OWNER}/${REPO}/git/commits`, {
-    message: "deploy: Awwwards upgrade — Three.js WebGL hero, SplitText, Lenis, magnetic CTA, custom cursor",
+    message: "deploy: Awwwards upgrade - Three.js WebGL hero, SplitText, Lenis, magnetic CTA, custom cursor",
     tree: tree.sha,
     parents: [parentSha],
   });

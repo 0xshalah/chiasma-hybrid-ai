@@ -1,5 +1,5 @@
 /**
- * Column 3 — Corpus Callosum Bridge.
+ * Column 3 - Corpus Callosum Bridge.
  *
  * Techniques:
  * - useAnimatedCounter: friction score and token count animate on change
@@ -14,7 +14,7 @@ export function CorpusCallosumBridge() {
   const isSystem2 = state.routing?.hemisphere === "system2";
   const fillColor = isSystem2 ? "var(--c-system2)" : "var(--c-system1)";
 
-  // Animated friction counter — re-runs every time friction.value changes
+  // Animated friction counter - re-runs every time friction.value changes
   const { display: frictionDisplay, ref: frictionRef } = useAnimatedCounter({
     to: state.friction.value,
     from: 0,
@@ -190,7 +190,7 @@ function formatReason(reason: string): string {
     "below-threshold": "Friction below threshold",
     "above-threshold": "Friction exceeded threshold",
     "manual-trigger": "Manual trigger (Alt+Shift+C)",
-    "nano-unavailable": "Fallback — no Nano",
+    "nano-unavailable": "Fallback - no Nano",
     "fallback": "Cloud fallback",
   };
   return map[reason] ?? reason;

@@ -1,9 +1,9 @@
 /**
- * FrictionBar — friction score gauge with glow.
+ * FrictionBar - friction score gauge with glow.
  *
  * Techniques:
  * - scaleX fill: no layout reflow per frame
- * - Glow box-shadow when above threshold (Technique 4 — friction glow)
+ * - Glow box-shadow when above threshold (Technique 4 - friction glow)
  * - Raycast cmd-palette row hover for bridge status rows (Technique 6)
  */
 
@@ -59,7 +59,7 @@ export function FrictionBar({
           className="routing-decision"
           style={{ color: isSystem2 ? "var(--c-system2-ink)" : "var(--c-system1-ink)" }}
         >
-          {routing.hemisphere === "system1" ? "System 1 — On-Device" : "System 2 — Cloud"}
+          {routing.hemisphere === "system1" ? "System 1 - On-Device" : "System 2 - Cloud"}
           <span className="routing-reason">{routing.reason.replace(/-/g, " ")}</span>
         </div>
       )}

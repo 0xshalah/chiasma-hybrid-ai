@@ -1,6 +1,6 @@
 /**
- * StagePill — dark-first pipeline stage indicator.
- * Dot pulses when stage is active (non-idle) — signals "system is alive".
+ * StagePill - dark-first pipeline stage indicator.
+ * Dot pulses when stage is active (non-idle) - signals "system is alive".
  * Pattern: Raycast cmd-palette stage chips with animated status dot.
  */
 
@@ -51,7 +51,7 @@ const STAGE_CONFIG: Record<ExtensionStage, StageConfig> = {
     border: "transparent",
   },
   done: {
-    label: "System 1 — Local",
+    label: "System 1 - Local",
     bg: "var(--c-stage-done)",
     color: "var(--c-stage-ink)",
     dotColor: "var(--c-dot-done)",

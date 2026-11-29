@@ -13,7 +13,7 @@ function Root() {
 
   return (
     <ErrorBoundary>
-      <Preloader onDone={onDone} />
+      {!loaded && <Preloader onDone={onDone} />}
       {/* App renders immediately but is invisible until preloader finishes */}
       <div
         style={{

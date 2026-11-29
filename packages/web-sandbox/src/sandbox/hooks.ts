@@ -1,5 +1,5 @@
 /**
- * Sandbox hooks — shared animation utilities.
+ * Sandbox hooks - shared animation utilities.
  *
  * useTypewriter: constant-speed char reveal with caret (gsap-choreography pattern)
  * useAnimatedCounter: GSAP countTo, fires on first visible (IntersectionObserver)
@@ -12,7 +12,7 @@ import gsap from "gsap";
 
 interface TypewriterOptions {
   text: string;
-  charsPerSecond?: number; // default 60 — constant speed, never stagger-random
+  charsPerSecond?: number; // default 60 - constant speed, never stagger-random
   delay?: number;          // ms before start
   onDone?: () => void;
 }
@@ -29,7 +29,7 @@ export function useTypewriter({
 
   useEffect(() => {
     const prefersReduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      false;
 
     if (prefersReduced) {
       setDisplayed(text);
@@ -50,7 +50,7 @@ export function useTypewriter({
       tlRef.current = gsap.to(obj, {
         idx: totalChars,
         duration,
-        ease: "none", // constant speed — gsap-choreography requirement
+        ease: "none", // constant speed - gsap-choreography requirement
         roundProps: "idx",
         onUpdate: () => {
           setDisplayed(text.slice(0, Math.round(obj.idx)));

@@ -18,7 +18,7 @@ export function useSandboxState() {
     // Load immediately on mount
     fetchState().then(setState);
 
-    // Poll every 500ms — most reliable way to sync side panel with SW state
+    // Poll every 500ms - most reliable way to sync side panel with SW state
     intervalRef.current = setInterval(() => {
       fetchState().then(setState);
     }, 500);

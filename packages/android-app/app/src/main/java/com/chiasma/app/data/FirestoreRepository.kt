@@ -10,10 +10,10 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.tasks.await
 
 /**
- * FirestoreRepository — reads and writes ContextNodes to Firestore.
+ * FirestoreRepository - reads and writes ContextNodes to Firestore.
  *
  * IMPORTANT: scrubPII() MUST be called before every write. This is enforced
- * in saveContextNode(). Never bypass this check — it is NFR-05.
+ * in saveContextNode(). Never bypass this check - it is NFR-05.
  *
  * Requires google-services.json in app/ and Firebase dependencies in build.gradle.
  */
@@ -36,7 +36,7 @@ class FirestoreRepository(
         // Safety net: block write if PII still detected after scrubbing
         if (PiiScrubber.containsPii(safeNode.packet.summary)) {
             return Result.failure(
-                SecurityException("PII detected after scrubbing — write blocked"),
+                SecurityException("PII detected after scrubbing - write blocked"),
             )
         }
 

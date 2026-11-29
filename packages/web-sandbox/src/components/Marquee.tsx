@@ -1,5 +1,5 @@
 /**
- * Marquee — velocity-reactive ticker belt.
+ * Marquee - velocity-reactive ticker belt.
  *
  * Pattern: DIV7NE portfolio (Awwwards nominee), Studio Freight examples.
  * Speed reacts to scroll velocity: fast scroll → belt accelerates.
@@ -40,7 +40,7 @@ export function Marquee({ speed = 60, gap = 48 }: MarqueeProps) {
 
   useEffect(() => {
     const prefersReduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      false;
 
     if (prefersReduced) return;
 

@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
 /**
- * ConnectivityMonitor — emits true when online, false when offline.
+ * ConnectivityMonitor - emits true when online, false when offline.
  * Triggers SyncWorker when connectivity is restored.
  */
 class ConnectivityMonitor(private val context: Context) {

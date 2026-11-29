@@ -1,5 +1,5 @@
 /**
- * SynthesisCard — cloud synthesis result + escalate button.
+ * SynthesisCard - cloud synthesis result + escalate button.
  * Dark-first: escalate button uses dark surface + orange glow on hover.
  * Pattern: Raycast "single white CTA" adapted to dark surface with glow.
  */

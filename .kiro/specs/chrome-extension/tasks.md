@@ -1,13 +1,13 @@
-# Tasks — CHIASMA Chrome Extension
+# Tasks - CHIASMA Chrome Extension
 
-**Status:** COMPLETE — T1-T6 done, build verified
+**Status:** COMPLETE - T1-T6 done, build verified
 **Phase:** 4
 
 ---
 
 ## Task List
 
-### T1 — Package scaffold ✅
+### T1 - Package scaffold ✅
 - [x] Create `packages/chrome-extension/` directory
 - [x] Create `package.json` with `@chiasma/shared-core` workspace dep + vite + react
 - [x] Create `vite.config.ts` with multi-entry (3 separate configs: background, content, sidepanel)
@@ -17,7 +17,7 @@
 - **Deliverable:** `pnpm install` succeeds, `packages/chrome-extension` appears in workspace
 - **Maps to:** NFR-01 (bundle), NFR-04 (MV3), NFR-05 (permissions)
 
-### T2 — Content script ✅
+### T2 - Content script ✅
 - [x] Create `src/content/content-script.ts`
 - [x] Watch `document.activeElement` for textarea + contenteditable + `.cm-content`
 - [x] Debounce 300ms, truncate at 4000 chars
@@ -25,7 +25,7 @@
 - **Deliverable:** Console.log shows TEXT_CHANGED firing when typing in a textarea on any page
 - **Maps to:** FR-02 (US-02 scrubbing), FR-03 (US-03 context)
 
-### T3 — Service worker ✅
+### T3 - Service worker ✅
 - [x] Create `src/background/service-worker.ts`
 - [x] Handle `TEXT_CHANGED` → run scrubPII → buildContextPacket → updateFriction → route
 - [x] Write all results to `chrome.storage.local`
@@ -35,7 +35,7 @@
 - **Deliverable:** `chrome.storage.local` contains typed state after typing in a tab
 - **Maps to:** FR-02, FR-03, FR-04 (US-04 escalation), FR-05 (US-05 friction)
 
-### T4 — Side panel UI ✅
+### T4 - Side panel UI ✅
 - [x] Create `src/sidepanel/index.html` + `main.tsx`
 - [x] Create `useSandboxState` hook (storage read + runtime message listener)
 - [x] Create `StagePill.tsx` (idle/scrubbing/distilling/routing/cloud/done)
@@ -48,18 +48,18 @@
 - **Deliverable:** Side panel opens at 360px, shows live PII feed and context card
 - **Maps to:** FR-01 (US-01), FR-02, FR-03, FR-05, FR-06 (US-06 stage pill)
 
-### T5 — Build verification ✅
+### T5 - Build verification ✅
 - [x] `pnpm build:extension` exits 0
 - [x] Total bundle size < 500KB → 158.7 KB (9 files)
 - [x] TypeScript: `tsc --noEmit` passes with 0 errors
-- [ ] Load extension in Chrome (Developer mode → Load unpacked → `dist/`) — manual test
-- [ ] Side panel opens when clicking toolbar icon — manual test
-- [ ] Type `api_key = "sk_live_test123"` in any textarea → PII badge appears — manual test
-- [ ] Click "Escalate to Cloud" → synthesis card shows (or error if no Firebase config) — manual test
+- [ ] Load extension in Chrome (Developer mode → Load unpacked → `dist/`) - manual test
+- [ ] Side panel opens when clicking toolbar icon - manual test
+- [ ] Type `api_key = "sk_live_test123"` in any textarea → PII badge appears - manual test
+- [ ] Click "Escalate to Cloud" → synthesis card shows (or error if no Firebase config) - manual test
 - **Deliverable:** Extension works end-to-end in Chrome
 - **Maps to:** NFR-01 (size), NFR-04 (MV3), review-checklist chrome-extension section
 
-### T6 — Add build script to workspace ✅
+### T6 - Add build script to workspace ✅
 - [x] Add `"build:extension": "pnpm --filter chrome-extension build"` to root `package.json`
 - [x] Add `"dev:extension": "pnpm --filter chrome-extension dev"` to root `package.json`
 - **Deliverable:** `pnpm build:extension` works from repo root

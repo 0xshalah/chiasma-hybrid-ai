@@ -1,5 +1,5 @@
 /**
- * CHIASMA global styles — resets, base typography, shared utility classes.
+ * CHIASMA global styles - resets, base typography, shared utility classes.
  */
 
 @import "./tokens.css";
@@ -160,7 +160,7 @@ body {
   transform: translateY(0);
 }
 
-/* ── Cards — elevation via shadow only, no border ghost ── */
+/* ── Cards - elevation via shadow only, no border ghost ── */
 
 .card {
   background: var(--c-surface);
@@ -206,7 +206,7 @@ body {
 
 .pill-system2 {
   background: var(--c-system2-soft);
-  color: var(--c-system2-ink);  /* #a03e22 on #f9eae5 = 5:1 — was #d95d39 = 3.2:1 FAIL */
+  color: var(--c-system2-ink);  /* #a03e22 on #f9eae5 = 5:1 - was #d95d39 = 3.2:1 FAIL */
   border-color: var(--c-system2);
 }
 
@@ -221,7 +221,7 @@ body {
 .pill-stage-distilling { background: var(--c-stage-distilling); color: var(--c-stage-ink); border-color: transparent; }
 .pill-stage-routing { background: var(--c-stage-routing); color: var(--c-stage-ink); border-color: transparent; }
 .pill-stage-cloud { background: var(--c-stage-cloud); color: var(--c-stage-ink); border-color: transparent; }
-.pill-stage-done { background: var(--c-stage-done); color: var(--c-stage-ink); border-color: transparent; } /* dark ink on gold = 5.3:1 — was #fff = 3.2:1 FAIL */
+.pill-stage-done { background: var(--c-stage-done); color: var(--c-stage-ink); border-color: transparent; } /* dark ink on gold = 5.3:1 - was #fff = 3.2:1 FAIL */
 
 /* ── Redacted badge ── */
 
@@ -250,7 +250,7 @@ body {
   padding: var(--sp-md);
   border: 1px solid var(--c-hairline);
   white-space: pre-wrap;
-  overflow-wrap: break-word; /* gentler than break-all — doesn't split mid-character */
+  overflow-wrap: break-word; /* gentler than break-all - doesn't split mid-character */
   min-height: 120px;
 }
 
@@ -278,10 +278,10 @@ body {
 
 .friction-bar-fill {
   height: 100%;
-  width: 100%;                   /* full width — scaleX drives the visual */
+  width: 100%;                   /* full width - scaleX drives the visual */
   transform-origin: left;
   border-radius: var(--r-pill);
-  transition: transform var(--t-normal), background var(--t-normal); /* transform not width — no layout reflow */
+  transition: transform var(--t-normal), background var(--t-normal); /* transform not width - no layout reflow */
 }
 
 /* ── Layout helpers ── */
@@ -368,15 +368,7 @@ textarea::selection {
 
 /* ── Reduced motion ── */
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+/* Full motion enabled for interactive showcase */
 
 /* ── Responsive: mobile-first stack ── */
 

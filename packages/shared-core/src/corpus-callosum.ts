@@ -1,5 +1,5 @@
 /**
- * Corpus Callosum Router — the bridge between System 1 (on-device)
+ * Corpus Callosum Router - the bridge between System 1 (on-device)
  * and System 2 (cloud).
  *
  * Decides which hemisphere handles the current context based on:
@@ -30,10 +30,10 @@ export const DEFAULT_REMOTE_CONFIG: RemoteConfigValues = {
 /**
  * Decide which hemisphere should handle the current context.
  *
- * @param friction — current friction score from System 1
- * @param device — device capability (Nano availability)
- * @param config — Remote Config values (threshold, model)
- * @param manualTrigger — true if the user pressed Alt + Shift + C
+ * @param friction - current friction score from System 1
+ * @param device - device capability (Nano availability)
+ * @param config - Remote Config values (threshold, model)
+ * @param manualTrigger - true if the user pressed Alt + Shift + C
  *
  * @returns A routing decision telling the app which system to invoke
  *
@@ -114,8 +114,8 @@ export function route(params: {
  * - idle-pause: user stopped typing for a while (stuck?)
  * - context-switch: user jumped to a different tab/document
  *
- * @param current — the current friction score
- * @param trigger — what caused this update
+ * @param current - the current friction score
+ * @param trigger - what caused this update
  *
  * @returns A new FrictionScore with the updated value
  */
@@ -158,8 +158,8 @@ export function updateFriction(
  * Apply natural decay to the friction score.
  * Call this on a timer (e.g., every 30s) when no signal fires.
  *
- * @param current — the current friction score
- * @param decayRate — how much to subtract per tick (default 0.02)
+ * @param current - the current friction score
+ * @param decayRate - how much to subtract per tick (default 0.02)
  */
 export function decayFriction(
   current: FrictionScore,
@@ -178,6 +178,6 @@ export function decayFriction(
  */
 export function hemisphereLabel(hemisphere: Hemisphere): string {
   return hemisphere === "system1"
-    ? "System 1 — On-Device"
-    : "System 2 — Cloud";
+    ? "System 1 - On-Device"
+    : "System 2 - Cloud";
 }

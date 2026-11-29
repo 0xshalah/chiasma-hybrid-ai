@@ -1,5 +1,5 @@
 /**
- * Column 4 — Android Companion Frame (360px).
+ * Column 4 - Android Companion Frame (360px).
  * Simulates the mobile capture experience: voice memos and whiteboard
  * scans, with an offline pending queue and Firestore sync.
  */
@@ -9,7 +9,7 @@ import { useSandbox } from "./sandbox-context.tsx";
 export function AndroidCompanion({
   captureVoiceRef,
 }: {
-  captureVoiceRef?: React.RefObject<HTMLButtonElement | null>;
+  captureVoiceRef?: React.RefObject<HTMLButtonElement>;
 }) {
   const { state, dispatch } = useSandbox();
   const pendingCount = state.pendingQueue.length;
@@ -35,7 +35,7 @@ export function AndroidCompanion({
 
       {/* Status row */}
       <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-sm)" }}>
-        <span className="pill pill-system1">System 1 — Nano</span>
+        <span className="pill pill-system1">System 1 - Nano</span>
         {state.isOffline ? (
           <span
             style={{
@@ -229,7 +229,7 @@ export function AndroidCompanion({
   );
 }
 
-/* ── Inline SVG icons — consistent 1.5px stroke ── */
+/* ── Inline SVG icons - consistent 1.5px stroke ── */
 
 function MicIcon() {
   return (

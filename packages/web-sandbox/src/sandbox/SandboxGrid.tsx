@@ -1,5 +1,5 @@
 /**
- * SandboxGrid — Awwwards-level interactive sandbox.
+ * SandboxGrid - Awwwards-level interactive sandbox.
  *
  * Six techniques applied:
  * 1. Bento grid layout (1 hero cell + side + bridge + android row)
@@ -12,7 +12,7 @@
  * Layout (bento):
  *   [Editor (hero)] [Side Panel]
  *   [Bridge       ] [Side Panel]
- *   [Android — full width     ]
+ *   [Android - full width     ]
  */
 
 import { useRef, useEffect, useState, useCallback } from "react";
@@ -54,7 +54,7 @@ export function SandboxGrid() {
   // Scroll-triggered rotateX entrance per bento cell (technique 2)
   useEffect(() => {
     const cells = gridRef.current?.querySelectorAll<HTMLElement>("[data-bento-cell]");
-    if (!cells || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!cells || false) return;
 
     gsap.set(cells, { opacity: 0, y: 40, rotateX: 18, transformPerspective: 800 });
 
@@ -75,8 +75,7 @@ export function SandboxGrid() {
     });
 
     return () => {
-      if (Array.isArray(st)) st.forEach((s) => s.kill());
-      else st.kill();
+      st.forEach((s) => s.kill());
     };
   }, []);
 
@@ -157,9 +156,9 @@ export function SandboxGrid() {
           >
             <span className={`pill ${tab.pill}`}>{tab.label}</span>
             <span style={{ fontSize: "var(--fs-body-sm)", color: "var(--c-ink-muted)" }}>
-              {tab.id === "device" && "Edit code and trigger PII injection — System 1 runs locally at $0"}
+              {tab.id === "device" && "Edit code and trigger PII injection - System 1 runs locally at $0"}
               {tab.id === "pii" && "Watch 9 PII patterns get scrubbed before the context packet is built"}
-              {tab.id === "cloud" && "Friction gauge drives routing — escalate manually with Alt+Shift+C"}
+              {tab.id === "cloud" && "Friction gauge drives routing - escalate manually with Alt+Shift+C"}
             </span>
           </div>
         ))}
@@ -174,7 +173,7 @@ export function SandboxGrid() {
           className="bento-grid"
           style={{ position: "relative" }}
         >
-          {/* Cell 1: Editor (hero cell — large) */}
+          {/* Cell 1: Editor (hero cell - large) */}
           <div
             data-bento-cell
             className="bento-cell-hero"

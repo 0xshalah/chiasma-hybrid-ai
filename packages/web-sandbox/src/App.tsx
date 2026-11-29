@@ -1,5 +1,5 @@
 /**
- * CHIASMA web-sandbox — SaaS Landing Page + Live Ecosystem Sandbox.
+ * CHIASMA web-sandbox - SaaS Landing Page + Live Ecosystem Sandbox.
  *
  * Page sections:
  * 1. Navigation bar
@@ -18,7 +18,7 @@ import { Marquee } from "./components/Marquee.tsx";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-/** Navbar — fixed blur, hides on scroll-down, shows on scroll-up (Awwwards pattern). */
+/** Navbar - fixed blur, hides on scroll-down, shows on scroll-up (Awwwards pattern). */
 function NavBar() {
   const navRef = useRef<HTMLElement>(null);
 
@@ -87,7 +87,7 @@ function NavBar() {
 export default function App() {
   return (
     <>
-      {/* ── Navigation — hides on scroll down, shows on scroll up ── */}
+      {/* ── Navigation - hides on scroll down, shows on scroll up ── */}
       <NavBar />
 
       {/* ── Hero (300vh pinned scroll-story) ── */}
@@ -112,7 +112,7 @@ export default function App() {
               Live Ecosystem Sandbox
             </h2>
             <p className="lead" style={{ marginTop: "var(--sp-sm)" }}>
-              Test the full CHIASMA flow in one view — no install required.
+              Test the full CHIASMA flow in one view - no install required.
               Press <kbd style={{
                 fontFamily: "var(--font-mono)",
                 fontSize: "var(--fs-code)",

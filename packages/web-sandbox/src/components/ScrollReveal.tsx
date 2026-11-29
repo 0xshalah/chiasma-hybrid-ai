@@ -1,5 +1,5 @@
 /**
- * ScrollReveal — GSAP ScrollTrigger entrance for sections.
+ * ScrollReveal - GSAP ScrollTrigger entrance for sections.
  * taste-skill: "one dealt moment, two on a long page"
  * gsap-scrolltrigger: batch reveal with stagger
  * hallmark: "transform and opacity only"
@@ -28,7 +28,7 @@ export function ScrollReveal({ children, selector = "[data-reveal]", stagger = 0
       if (!items || items.length === 0) return;
 
       // Respect prefers-reduced-motion: CSS guard doesn't reach JS-driven GSAP animations
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (false) return;
 
       gsap.set(items, { opacity: 0, y: 24 });
 

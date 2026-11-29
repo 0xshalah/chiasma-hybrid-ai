@@ -1,5 +1,5 @@
 /**
- * CHIASMA Side Panel — Dark-first design (Raycast surface ladder).
+ * CHIASMA Side Panel - Dark-first design (Raycast surface ladder).
  *
  * Techniques:
  * 1. Dark-first: Raycast 4-step surface ladder (#07080a → #0d0d0d → #101111 → #121212)
@@ -14,7 +14,7 @@
 
 :root {
   /* ── Raycast surface ladder ── */
-  --c-canvas:         #07080a;   /* void — page bg */
+  --c-canvas:         #07080a;   /* void - page bg */
   --c-surface:        #0d0d0d;   /* card bg */
   --c-surface-raised: #101111;   /* elevated card */
   --c-surface-hover:  #161718;   /* hover state (step-up) */
@@ -25,21 +25,21 @@
   --c-hairline-soft:  #1a1b1d;   /* subtler divider */
 
   /* ── Text ── */
-  --c-ink:            #f4f4f5;   /* primary text — zinc-100 */
-  --c-ink-secondary:  #a1a1aa;   /* secondary — zinc-400 */
-  --c-ink-muted:      #71717a;   /* muted — zinc-500 */
+  --c-ink:            #f4f4f5;   /* primary text - zinc-100 */
+  --c-ink-secondary:  #a1a1aa;   /* secondary - zinc-400 */
+  --c-ink-muted:      #71717a;   /* muted - zinc-500 */
 
-  /* ── System 1 — On-Device / Sage (desaturated for dark) ── */
-  --c-system1:        #4ade80;   /* green-400 — bright enough on dark */
+  /* ── System 1 - On-Device / Sage (desaturated for dark) ── */
+  --c-system1:        #4ade80;   /* green-400 - bright enough on dark */
   --c-system1-soft:   #052e16;   /* green-950 */
   --c-system1-ink:    #86efac;   /* green-300 */
 
-  /* ── System 2 — Cloud / Terracotta (desaturated for dark) ── */
+  /* ── System 2 - Cloud / Terracotta (desaturated for dark) ── */
   --c-system2:        #f97316;   /* orange-500 */
   --c-system2-soft:   #431407;   /* orange-950 */
   --c-system2-ink:    #fdba74;   /* orange-300 */
 
-  /* ── AI pipeline stage pastels — dark-adjusted ── */
+  /* ── AI pipeline stage pastels - dark-adjusted ── */
   --c-stage-scrubbing: #7c3d1a;   /* warm brown */
   --c-stage-distilling: #14532d;  /* deep green */
   --c-stage-routing: #1e3a5f;     /* deep blue */
@@ -74,7 +74,7 @@
   --r-md:   10px;
   --r-pill: 9999px;
 
-  /* ── Shadows — minimal in dark mode ── */
+  /* ── Shadows - minimal in dark mode ── */
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
 
   /* ── Transitions ── */
@@ -88,7 +88,7 @@
 html, body {
   width: 360px;
   font-family: var(--font-sans);
-  font-feature-settings: "ss03";   /* Inter ss03 — Raycast signature alternate g */
+  font-feature-settings: "ss03";   /* Inter ss03 - Raycast signature alternate g */
   font-size: 13px;
   color: var(--c-ink);
   background: var(--c-canvas);
@@ -138,7 +138,7 @@ html, body {
   color: var(--c-ink);
 }
 
-/* ── Stage pill (Technique 4 — dot pulse) ── */
+/* ── Stage pill (Technique 4 - dot pulse) ── */
 
 .stage-pill {
   display: inline-flex;
@@ -180,7 +180,7 @@ html, body {
   gap: 8px;
 }
 
-/* ── Card — hairline borders, not shadow, in dark mode ── */
+/* ── Card - hairline borders, not shadow, in dark mode ── */
 
 .card {
   background: var(--c-surface);
@@ -311,7 +311,7 @@ html, body {
   overflow-wrap: break-word;
 }
 
-/* ── Friction Bar (Technique 4 — glow on threshold) ── */
+/* ── Friction Bar (Technique 4 - glow on threshold) ── */
 
 .friction-value {
   font-family: var(--font-mono);
@@ -383,7 +383,7 @@ html, body {
   color: var(--c-ink-muted);
 }
 
-/* ── Bridge rows — Raycast cmd-palette hover (Technique 6) ── */
+/* ── Bridge rows - Raycast cmd-palette hover (Technique 6) ── */
 
 .bridge-row {
   display: flex;

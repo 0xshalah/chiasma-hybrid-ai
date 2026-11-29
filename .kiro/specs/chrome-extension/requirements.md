@@ -1,6 +1,6 @@
-# Requirements — CHIASMA Chrome Extension
+# Requirements - CHIASMA Chrome Extension
 
-**Status:** DRAFT — awaiting human approval before design.md is written  
+**Status:** DRAFT - awaiting human approval before design.md is written  
 **Phase:** 4  
 **Last updated:** 2026-11-14
 
@@ -14,7 +14,7 @@ The Chrome extension brings the CHIASMA System 1 engine into the browser. It sur
 
 ## User Stories
 
-### US-01 — Activate Side Panel
+### US-01 - Activate Side Panel
 As a developer working in a browser-based editor,  
 I want to open the CHIASMA side panel with one click,  
 so that I can see my context being processed without leaving the tab.
@@ -26,7 +26,7 @@ so that I can see my context being processed without leaving the tab.
 
 ---
 
-### US-02 — PII Scrubbing on Selected Text
+### US-02 - PII Scrubbing on Selected Text
 As a developer,  
 I want CHIASMA to scrub PII from text I select in the browser,  
 so that I am warned before pasting sensitive data into an AI tool.
@@ -35,11 +35,11 @@ so that I am warned before pasting sensitive data into an AI tool.
 - WHEN the user selects text on any page, THE SYSTEM SHALL run `scrubPII()` on the selection within 200ms.
 - WHEN PII is detected, THE SYSTEM SHALL show a badge count in the toolbar icon and highlight the PII Feed in the side panel.
 - WHEN no PII is detected, THE SYSTEM SHALL show a clean state (no badge, green pill).
-- THE SYSTEM SHALL NOT send selected text to any network — scrubbing runs locally only.
+- THE SYSTEM SHALL NOT send selected text to any network - scrubbing runs locally only.
 
 ---
 
-### US-03 — Context Packet Distillation
+### US-03 - Context Packet Distillation
 As a developer,  
 I want CHIASMA to build a ≤300-token context packet from my active editor content,  
 so that I can manually copy-paste it into any AI without worrying about token waste or leaks.
@@ -52,7 +52,7 @@ so that I can manually copy-paste it into any AI without worrying about token wa
 
 ---
 
-### US-04 — Manual Cloud Escalation
+### US-04 - Manual Cloud Escalation
 As a developer stuck on a problem,  
 I want to escalate my context packet to Cloud Gemini with one click,  
 so that I get deeper reasoning without manually copying anything.
@@ -62,11 +62,11 @@ so that I get deeper reasoning without manually copying anything.
 - WHEN escalation succeeds, THE SYSTEM SHALL display the Cloud synthesis result in the System 2 Synthesis card.
 - WHEN escalation fails (network error, quota), THE SYSTEM SHALL display a user-safe error message and allow retry.
 - THE SYSTEM SHALL show "PII scrubbed before sending" reassurance text before every escalation.
-- THE SYSTEM SHALL NOT escalate automatically — cloud calls require explicit user action.
+- THE SYSTEM SHALL NOT escalate automatically - cloud calls require explicit user action.
 
 ---
 
-### US-05 — Friction Score Display
+### US-05 - Friction Score Display
 As a developer,  
 I want to see my current friction score in the side panel,  
 so that I understand why CHIASMA recommends cloud escalation.
@@ -78,7 +78,7 @@ so that I understand why CHIASMA recommends cloud escalation.
 
 ---
 
-### US-06 — Stage Pill Status
+### US-06 - Stage Pill Status
 As a developer,  
 I want to see the current pipeline stage in the side panel header,  
 so that I know what CHIASMA is doing at a glance.
@@ -100,9 +100,9 @@ so that I know what CHIASMA is doing at a glance.
 | NFR-02 | PII scrubbing latency < 200ms on 10KB text |
 | NFR-03 | Side panel opens in < 300ms |
 | NFR-04 | Manifest V3 (required by Chrome Web Store) |
-| NFR-05 | Permissions: `activeTab`, `sidePanel`, `storage` only — no `tabs`, no `history`, no `webNavigation` |
-| NFR-06 | No remote code execution — all JS bundled locally |
-| NFR-07 | CSP: `script-src 'self'` — no `unsafe-inline`, no `unsafe-eval` |
+| NFR-05 | Permissions: `activeTab`, `sidePanel`, `storage` only - no `tabs`, no `history`, no `webNavigation` |
+| NFR-06 | No remote code execution - all JS bundled locally |
+| NFR-07 | CSP: `script-src 'self'` - no `unsafe-inline`, no `unsafe-eval` |
 
 ---
 
@@ -126,5 +126,5 @@ so that I know what CHIASMA is doing at a glance.
 - Manifest V3
 - Vite + React (same as web-sandbox, shared tooling)
 - `@chiasma/shared-core` via workspace alias
-- Tailwind or CSS modules — no large UI libraries
+- Tailwind or CSS modules - no large UI libraries
 - GSAP allowed for micro-animations (already in workspace deps)

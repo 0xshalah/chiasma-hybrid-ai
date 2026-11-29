@@ -1,4 +1,4 @@
-# Review Checklist — CHIASMA
+# Review Checklist - CHIASMA
 
 Do not mark a task complete until ALL relevant checks pass.
 
@@ -39,7 +39,7 @@ Do not mark a task complete until ALL relevant checks pass.
 ## Security
 
 - [ ] All PII runs through `scrubPII()` before any network call
-- [ ] No raw user text sent to Cloud Gemini — only scrubbed ≤300-token packet
+- [ ] No raw user text sent to Cloud Gemini - only scrubbed ≤300-token packet
 - [ ] Chrome extension: no `eval`, no `unsafe-inline` in CSP
 - [ ] Android: no PII in logcat output
 

@@ -22,7 +22,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * AND-04: FirestoreRepository — PiiScrubber called before every save.
+ * AND-04: FirestoreRepository - PiiScrubber called before every save.
  *
  * Key invariant: no raw PII should ever reach Firestore.
  * Tests verify that:
@@ -109,7 +109,7 @@ class FirestoreRepositoryTest {
         assertFalse(scrubbedDirectly.redacted.contains("+62 812 3456 7890"))
     }
 
-    // ── AND-04-D: NFR-05 safety net — write blocked if PII survives scrubbing ──
+    // ── AND-04-D: NFR-05 safety net - write blocked if PII survives scrubbing ──
 
     @Test
     fun `write blocked if PiiScrubber reports PII after scrubbing`(): Unit = runBlocking {
@@ -122,7 +122,7 @@ class FirestoreRepositoryTest {
                 // Returns a scrub result that claims redacted text still has PII
                 val original = firstArg<String>()
                 PiiScrubber.ScrubResult(
-                    redacted = original,  // scrubbing "failed" — text unchanged
+                    redacted = original,  // scrubbing "failed" - text unchanged
                     matches = listOf(
                         PiiScrubber.PiiMatch("email", "test@test.com", 0, 13),
                     ),

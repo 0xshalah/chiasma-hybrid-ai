@@ -1,5 +1,5 @@
 /**
- * Vite config — background service worker only (IIFE).
+ * Vite config - background service worker only (IIFE).
  */
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
@@ -29,6 +29,11 @@ export default defineConfig({
     __FIREBASE_API_KEY__: JSON.stringify(process.env.VITE_FIREBASE_API_KEY ?? ""),
     __FIREBASE_PROJECT_ID__: JSON.stringify(process.env.VITE_FIREBASE_PROJECT_ID ?? ""),
     __FIREBASE_AUTH_DOMAIN__: JSON.stringify(process.env.VITE_FIREBASE_AUTH_DOMAIN ?? ""),
+    __FIREBASE_STORAGE_BUCKET__: JSON.stringify(process.env.VITE_FIREBASE_STORAGE_BUCKET ?? ""),
+    __FIREBASE_MESSAGING_SENDER_ID__: JSON.stringify(process.env.VITE_FIREBASE_MESSAGING_SENDER_ID ?? ""),
+    __FIREBASE_APP_ID__: JSON.stringify(process.env.VITE_FIREBASE_APP_ID ?? ""),
+    __APP_CHECK_DEBUG_TOKEN__: JSON.stringify(process.env.VITE_APP_CHECK_DEBUG_TOKEN ?? ""),
+    __RECAPTCHA_SITE_KEY__: JSON.stringify(process.env.VITE_RECAPTCHA_SITE_KEY ?? ""),
     __GEMINI_CLOUD_MODEL__: JSON.stringify(process.env.VITE_GEMINI_CLOUD_MODEL ?? "gemini-2.0-flash"),
     __FRICTION_THRESHOLD__: JSON.stringify(process.env.VITE_FRICTION_THRESHOLD ?? "0.75"),
   },

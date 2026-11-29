@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "CHIASMA — Bicameral AI Co-Pilot",
+  "name": "CHIASMA â€” Bicameral AI Co-Pilot",
   "version": "1.0.0",
   "description": "On-device PII scrubbing and context distillation. Escalates to Cloud Gemini only when needed.",
   "icons": {
@@ -11,9 +11,18 @@
   "permissions": [
     "activeTab",
     "sidePanel",
-    "storage"
+    "storage",
+    "alarms"
   ],
   "host_permissions": [],
+  "commands": {
+    "escalate-to-system2": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Manually escalate scrubbed context packet to System 2 (Cloud Gemini)"
+    }
+  },
   "background": {
     "service_worker": "background.js"
   },

@@ -10,7 +10,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /**
- * WhiteboardCaptureManager — ML Kit text recognition on camera photos.
+ * WhiteboardCaptureManager - ML Kit text recognition on camera photos.
  *
  * Usage:
  *   1. User taps "Scan Board"
@@ -41,7 +41,7 @@ class WhiteboardCaptureManager {
                     val rawText = visionText.text.trim()
                     if (rawText.isEmpty()) {
                         cont.resume(
-                            RecognitionResult.Empty("No text detected — try better lighting"),
+                            RecognitionResult.Empty("No text detected - try better lighting"),
                         )
                         return@addOnSuccessListener
                     }

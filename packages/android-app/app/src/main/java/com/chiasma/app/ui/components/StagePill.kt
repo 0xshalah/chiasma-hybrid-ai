@@ -38,7 +38,7 @@ private val STAGE_CONFIGS = mapOf(
     ExtensionStage.DISTILLING to StageConfig("Distilling context", StageDistilling, StageInk),
     ExtensionStage.ROUTING to StageConfig("Routing", StageRouting, StageInk),
     ExtensionStage.CLOUD to StageConfig("Cloud reasoning", StageCloud, StageInk),
-    ExtensionStage.DONE to StageConfig("System 1 — Local", StageDone, StageInk),
+    ExtensionStage.DONE to StageConfig("System 1 - Local", StageDone, StageInk),
 )
 
 @Composable

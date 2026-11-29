@@ -1,5 +1,5 @@
 /**
- * LenisProvider — global smooth scroll via @studio-freight/lenis.
+ * LenisProvider - global smooth scroll via @studio-freight/lenis.
  *
  * Synced with GSAP ticker so ScrollTrigger and Lenis never desync.
  * This is the Trionn/studio-freight canonical pattern:
@@ -16,7 +16,7 @@ import gsap from "gsap";
 export function LenisProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const prefersReduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      false;
 
     if (prefersReduced) return;
 

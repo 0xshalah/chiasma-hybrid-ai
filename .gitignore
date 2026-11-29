@@ -30,8 +30,8 @@ Thumbs.db
 packages/chrome-extension/dist/
 packages/chrome-extension/*.zip
 
-# Local build utils
-packages/chrome-extension/post-build.cjs
+# Firebase Android config
+packages/android-app/app/google-services.json
 
 # Android
 android-app/.gradle/
@@ -43,3 +43,6 @@ android-app/app/build/
 # Logs
 *.log
 npm-debug.log*
+
+# Local media exports
+*.mp3

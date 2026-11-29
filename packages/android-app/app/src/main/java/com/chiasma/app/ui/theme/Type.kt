@@ -8,7 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * CHIASMA typography — Warm Swiss Editorial.
+ * CHIASMA typography - Warm Swiss Editorial.
  *
  * Note: Instrument Serif and Plus Jakarta Sans are added as app font assets.
  * For the scaffold, we use system fonts as fallback. Add font files to

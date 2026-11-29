@@ -1,5 +1,5 @@
 /**
- * Architecture — "Two brains, one bridge"
+ * Architecture - "Two brains, one bridge"
  *
  * Three Awwwards techniques combined:
  *
@@ -10,7 +10,7 @@
  *
  * 2. SVG PATH DRAW ON SCROLL (smooothy SOTD / DIV7NE portfolio)
  *    Two connecting lines between the 3 nodes.
- *    strokeDashoffset scrubbed via ScrollTrigger — lines "grow" as scroll progresses.
+ *    strokeDashoffset scrubbed via ScrollTrigger - lines "grow" as scroll progresses.
  *
  * 3. ANIMATED COUNTERS PER NODE (react-bits / zentry pattern)
  *    "$0", "9 PII", "0.75" count up when their scene becomes active.
@@ -34,7 +34,7 @@ const SCENES = [
     heading: "On-Device",
     body: "Gemini Nano 4 runs locally at $0 cost. It distills your active context into a ≤300 token packet, scrubs PII before anything touches the network, and calculates a friction score.",
     list: [
-      "PII Scrubber — 9 pattern types",
+      "PII Scrubber - 9 pattern types",
       "Context Packet builder",
       "Friction Score calculator",
       "Offline queue manager",
@@ -49,9 +49,9 @@ const SCENES = [
     node: 1,
     pill: { label: "Bridge", cls: "pill-idle" },
     heading: "Corpus Callosum",
-    body: "Firebase AI Logic acts as the router. When friction exceeds the Remote Config threshold, it escalates from local to cloud — secured by App Check at every step.",
+    body: "Firebase AI Logic acts as the router. When friction exceeds the Remote Config threshold, it escalates from local to cloud - secured by App Check at every step.",
     list: [
-      "Remote Config — threshold 0.75",
+      "Remote Config - threshold 0.75",
       "App Check enforcement",
       "Firestore cross-device sync",
       "Seamless cloud fallback",
@@ -71,7 +71,7 @@ const SCENES = [
       "Deep reasoning on demand",
       "Cross-device context merge",
       "Only fires above threshold",
-      "Manual trigger — Alt+Shift+C",
+      "Manual trigger - Alt+Shift+C",
     ],
     listIcon: "bolt" as const,
     metric: { value: 0, to: 5, label: "context nodes", prefix: "", suffix: " nodes", decimals: 0 },
@@ -101,7 +101,7 @@ export function Architecture() {
 
   const prefersReduced =
     typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    false;
 
   // ── Animated counter ──
   const animateCounter = useCallback((sceneIdx: number) => {
@@ -237,14 +237,14 @@ export function Architecture() {
   }
 
   return (
-    // outerRef: 400vh — drives scroll through 3 scenes
+    // outerRef: 400vh - drives scroll through 3 scenes
     <section
       id="architecture"
       ref={outerRef}
       aria-labelledby="arch-heading"
       style={{ height: "400vh", background: "var(--c-canvas)" }}
     >
-      {/* Sticky container — 100vh, pinned by ScrollTrigger */}
+      {/* Sticky container - 100vh, pinned by ScrollTrigger */}
       <div
         ref={stickyRef}
         style={{
@@ -328,7 +328,7 @@ export function Architecture() {
             </span>
           </div>
 
-          {/* Scroll hint — fades once scrolling starts */}
+          {/* Scroll hint - fades once scrolling starts */}
           <div style={{
             display: "flex",
             alignItems: "center",
@@ -354,7 +354,7 @@ export function Architecture() {
         {/* ── RIGHT: node diagram + SVG lines ── */}
         <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 0, height: "420px", justifyContent: "center" }}>
 
-          {/* SVG connecting lines — drawn via strokeDashoffset scrub */}
+          {/* SVG connecting lines - drawn via strokeDashoffset scrub */}
           <svg
             ref={svgRef}
             aria-hidden="true"

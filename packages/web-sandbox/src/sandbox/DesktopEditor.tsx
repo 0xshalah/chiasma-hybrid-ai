@@ -1,5 +1,5 @@
 /**
- * Column 1 — Desktop Code Editor.
+ * Column 1 - Desktop Code Editor.
  *
  * Techniques:
  * - useTypewriter: constant-speed char reveal on preset actions (gsap-choreography pattern)
@@ -38,8 +38,8 @@ export function DesktopEditor({
   injectSecretRef,
   simulateCodingRef,
 }: {
-  injectSecretRef?: React.RefObject<HTMLButtonElement | null>;
-  simulateCodingRef?: React.RefObject<HTMLButtonElement | null>;
+  injectSecretRef?: React.RefObject<HTMLButtonElement>;
+  simulateCodingRef?: React.RefObject<HTMLButtonElement>;
 }) {
   const { state, dispatch } = useSandbox();
 
@@ -103,7 +103,7 @@ export function DesktopEditor({
       </div>
 
       <textarea
-        aria-label="Code editor — type here or use the preset buttons below"
+        aria-label="Code editor - type here or use the preset buttons below"
         value={textareaValue}
         onChange={(e) => {
           if (!isAnimating) {

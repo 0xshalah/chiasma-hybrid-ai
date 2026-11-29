@@ -1,5 +1,5 @@
 /**
- * Vite config — content script only (IIFE).
+ * Vite config - content script only (IIFE).
  */
 import { defineConfig } from "vite";
 

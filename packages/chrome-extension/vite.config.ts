@@ -1,5 +1,5 @@
 /**
- * Vite config for CHIASMA Chrome Extension — side panel build.
+ * Vite config for CHIASMA Chrome Extension - side panel build.
  * Builds the React side panel UI as ESM with HTML processing.
  *
  * Background service worker + content script are built separately

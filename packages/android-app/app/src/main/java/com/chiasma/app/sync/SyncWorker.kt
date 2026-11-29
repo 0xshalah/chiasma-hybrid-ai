@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 
 /**
- * SyncWorker — WorkManager worker that syncs pending nodes to Firestore.
+ * SyncWorker - WorkManager worker that syncs pending nodes to Firestore.
  *
  * Triggered by ConnectivityMonitor when device comes back online.
  * Flow: read pendingQueue → scrub (again, as safety net) → Firestore write → delete from Room.
@@ -54,7 +54,7 @@ class SyncWorker(
         return if (failureCount == 0) {
             Result.success()
         } else {
-            // Some nodes failed — retry later
+            // Some nodes failed - retry later
             Result.retry()
         }
     }

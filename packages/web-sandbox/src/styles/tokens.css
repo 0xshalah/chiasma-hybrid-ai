@@ -1,5 +1,5 @@
 /**
- * CHIASMA design tokens — generated from DESIGN.md.
+ * CHIASMA design tokens - generated from DESIGN.md.
  * Warm Swiss Editorial & Calm Paper system.
  * Every component uses these variables, never hardcoded values.
  */
@@ -13,27 +13,27 @@
 
   /* ── Text ── */
   --c-ink: #161615;              /* Charcoal Ink */
-  --c-ink-secondary: #575550;    /* Muted Slate — 6.8:1 on canvas */
-  --c-ink-muted: #6b6764;        /* Faded Slate — 4.6:1 on canvas (was #8a8580 = 3.3:1, FAIL) */
+  --c-ink-secondary: #575550;    /* Muted Slate - 6.8:1 on canvas */
+  --c-ink-muted: #6b6764;        /* Faded Slate - 4.6:1 on canvas (was #8a8580 = 3.3:1, FAIL) */
 
-  /* ── System 1 — On-Device / Calm ── */
+  /* ── System 1 - On-Device / Calm ── */
   --c-system1: #3d5a45;         /* Sage Olive */
   --c-system1-soft: #e6ede8;     /* Sage Olive tint */
   --c-system1-ink: #2a4132;      /* Deep Sage */
   --c-on-system1: #ffffff;
 
-  /* ── System 2 — Cloud / Action ── */
+  /* ── System 2 - Cloud / Action ── */
   --c-system2: #d95d39;          /* Burnt Terracotta */
   --c-system2-soft: #f9eae5;     /* Burnt Terracotta tint */
   --c-system2-ink: #a03e22;      /* Deep Terracotta */
   --c-on-system2: #ffffff;
 
   /* ── AI Pipeline States (cursor-pattern: stage-specific pastels) ── */
-  --c-stage-scrubbing: #dfa88f;  /* Peach — PII detection active */
-  --c-stage-distilling: #9fc9a2; /* Mint — context packet building */
-  --c-stage-routing: #9fbbe0;    /* Blue — corpus callosum deciding */
-  --c-stage-cloud: #c0a8dd;      /* Lavender — cloud reasoning */
-  --c-stage-done: #c08532;       /* Gold — synthesis complete */
+  --c-stage-scrubbing: #dfa88f;  /* Peach - PII detection active */
+  --c-stage-distilling: #9fc9a2; /* Mint - context packet building */
+  --c-stage-routing: #9fbbe0;    /* Blue - corpus callosum deciding */
+  --c-stage-cloud: #c0a8dd;      /* Lavender - cloud reasoning */
+  --c-stage-done: #c08532;       /* Gold - synthesis complete */
   --c-stage-ink: #161615;        /* Ink on pastels */
 
   /* ── Semantic ── */

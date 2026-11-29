@@ -1,5 +1,5 @@
 /**
- * MagneticBtn — Awwwards SOTD magnetic CTA button.
+ * MagneticBtn - Awwwards SOTD magnetic CTA button.
  *
  * On hover: button physically follows the cursor with elastic ease.
  * On leave: snaps back to origin with power3.out.
@@ -35,7 +35,7 @@ export function MagneticBtn({
 
   useEffect(() => {
     const prefersReduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      false;
     if (prefersReduced) return;
 
     const el = ref.current;

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#161615" stroke="#2e2e2b" stroke-width="3"/>
+  <!-- System 1 (On-Device, Sage Olive) -->
+  <path d="M 28 32 C 52 32, 76 96, 100 96" fill="none" stroke="#5a8a67" stroke-width="13" stroke-linecap="round"/>
+  <!-- System 2 (Cloud Gemini, Burnt Terracotta) -->
+  <path d="M 28 96 C 52 96, 76 32, 100 32" fill="none" stroke="#d95d39" stroke-width="13" stroke-linecap="round"/>
+  <!-- Corpus Callosum crossing node (Warm Alabaster) -->
+  <circle cx="64" cy="64" r="11" fill="#161615"/>
+  <circle cx="64" cy="64" r="6.5" fill="#f6f4f0"/>
+</svg>

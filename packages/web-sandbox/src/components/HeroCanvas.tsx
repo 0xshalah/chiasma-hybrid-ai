@@ -1,5 +1,5 @@
 /**
- * HeroCanvas — GPU particle field behind the hero.
+ * HeroCanvas - GPU particle field behind the hero.
  *
  * Pattern: DIV7NE portfolio (Awwwards nominee 2025), Nejc Končan.
  * - Custom GLSL shader: each particle is a point sprite, colored by
@@ -25,7 +25,7 @@ export function HeroCanvas() {
     if (!el) return;
 
     const prefersReduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      false;
 
     const isMobile = window.innerWidth < 768;
     const PARTICLE_COUNT = isMobile ? 4000 : 10000;
@@ -115,12 +115,12 @@ export function HeroCanvas() {
         void main() {
           vec3 pos = aOrigin;
 
-          // Wave displacement — gentle breathing
+          // Wave displacement - gentle breathing
           float wave = noise(vec3(aOrigin.x * 0.6, aOrigin.y * 0.6, uTime * 0.18 + aRandom * 6.28));
           pos.y += wave * 0.12;
           pos.x += noise(vec3(aOrigin.y * 0.5, uTime * 0.12, aRandom * 3.14)) * 0.08;
 
-          // Mouse repulsion — particles flee within radius
+          // Mouse repulsion - particles flee within radius
           vec3 toMouse = pos - uMouse;
           float mouseDist = length(toMouse.xy);
           float repulseRadius = 0.9;
@@ -130,7 +130,7 @@ export function HeroCanvas() {
             pos.xy += normalize(toMouse.xy) * strength * 0.55;
           }
 
-          // Scroll dispersion — particles scatter outward and upward
+          // Scroll dispersion - particles scatter outward and upward
           if (uDisperse > 0.0) {
             vec3 disperseDir = normalize(aOrigin + vec3(aRandom * 2.0 - 1.0, aRandom, 0.5));
             pos += disperseDir * uDisperse * (1.5 + aRandom * 2.0);
