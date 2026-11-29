@@ -361,8 +361,10 @@ export class ChiasmaFirebaseBridge {
     const latencyMs = Math.max(0, Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0));
     const text = result.response.text() || "No synthesis returned.";
     const rawSource = (result.response as unknown as { inferenceSource?: string }).inferenceSource;
+    // The SDK reports "on_device" / "in_cloud" (older builds used upper case).
+    const normalizedSource = typeof rawSource === "string" ? rawSource.trim().toUpperCase().replace(/-/g, "_") : "";
     const inferenceSource: ReportedInferenceSource =
-      rawSource === "ON_DEVICE" || rawSource === "IN_CLOUD" ? rawSource : "UNVERIFIED";
+      normalizedSource === "ON_DEVICE" || normalizedSource === "IN_CLOUD" ? normalizedSource : "UNVERIFIED";
 
     const source =
       inferenceSource === "ON_DEVICE"

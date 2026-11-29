@@ -55,11 +55,14 @@ describe("device-capability probe (P3) & model guard (P1)", () => {
     expect(report.measured?.tokensPerSec).toBeGreaterThan(0);
   });
 
-  it("guards retired or unknown cloud models back to gemini-2.5-flash-lite", () => {
+  it("guards retired or unknown cloud models back to gemini-3.5-flash-lite", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    expect(resolveCloudModel("gemini-2.0-flash")).toBe("gemini-2.5-flash-lite");
+    // Retired for this project: 2.0-flash (shutdown 2026-06-01) and 2.5-flash-lite
+    // (Vertex: "no longer available to new users").
+    expect(resolveCloudModel("gemini-2.0-flash")).toBe("gemini-3.5-flash-lite");
+    expect(resolveCloudModel("gemini-2.5-flash-lite")).toBe("gemini-3.5-flash-lite");
     expect(resolveCloudModel("gemini-3.5-flash-lite")).toBe("gemini-3.5-flash-lite");
-    expect(resolveCloudModel(undefined)).toBe("gemini-2.5-flash-lite");
-    expect(warn).toHaveBeenCalledOnce();
+    expect(resolveCloudModel(undefined)).toBe("gemini-3.5-flash-lite");
+    expect(warn).toHaveBeenCalledTimes(2);
   });
 });

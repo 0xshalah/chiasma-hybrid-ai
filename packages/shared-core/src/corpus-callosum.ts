@@ -20,9 +20,13 @@ import type {
   RoutingDecision,
 } from "./types.js";
 
-/** Supported active cloud models (gemini-2.0-flash retired 2026-06-01; gemini-2.5-flash deprecated 2026-12-01). */
+/**
+ * Supported active cloud models.
+ * Retired for this project (Vertex rejects them): gemini-2.0-flash (2026-06-01),
+ * gemini-2.5-flash (2026-12-01) and gemini-2.5-flash-lite ("no longer available
+ * to new users"). Anything outside this list is mapped to the first entry.
+ */
 export const SUPPORTED_CLOUD_MODELS = [
-  "gemini-2.5-flash-lite",
   "gemini-3.5-flash-lite",
 ] as const;
 
