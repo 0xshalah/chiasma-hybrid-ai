@@ -4,7 +4,34 @@
 
 CHIASMA splits AI into two hemispheres - inspired by the brain's optic chiasm, where signals cross before becoming thought. System 1 runs on your device at $0. System 2 (Cloud Gemini) wakes **only** when you're genuinely stuck.
 
-**[→ Try the live sandbox](https://0xshalah.github.io/chiasma-hybrid-ai/)**
+**[→ Try the live sandbox](https://chiasma-23f64.web.app)** · **[Watch the 2:18 demo](https://youtu.be/6wi6rl10qKA)**
+
+---
+
+## Demo
+
+[![CHIASMA — split-brain AI co-pilot, 2:18 narrated demo](docs/media/demo-cover.jpg)](https://youtu.be/6wi6rl10qKA)
+
+**2:18 · narrated walkthrough · English captions** → **[Watch on YouTube](https://youtu.be/6wi6rl10qKA)**
+
+The video follows one request end to end, with real UI capture (no mockups):
+
+- **0:00** — the problem: a Stripe key, an email, a phone and a card leaving the device
+- **0:25** — the Chrome extension: System 1 scrubs 4 secrets in memory and distils a 44/300-token packet
+- **0:50** — the friction gate: 0.82 crosses the 0.75 Remote Config threshold, only the scrubbed packet escalates
+- **1:05** — Firestore proof: the stored node contains `[REDACTED_PII]`, never the raw secret
+- **1:31** — live sandbox walkthrough + Android offline queue
+- **2:00** — 19/19 tests, `tsc` clean, deployed
+
+<details>
+<summary><b>Screenshots</b></summary>
+
+| | |
+|---|---|
+| ![Architecture](docs/media/architecture.jpg) | ![Redaction in the side panel](docs/media/extension.jpg) |
+| ![Friction gate](docs/media/friction-gate.jpg) | ![Firestore proof](docs/media/firestore-proof.jpg) |
+
+</details>
 
 ---
 
@@ -72,11 +99,11 @@ You type code
 
 **No install, no account required.**
 
-1. Open **[https://0xshalah.github.io/chiasma-hybrid-ai/](https://0xshalah.github.io/chiasma-hybrid-ai/)**
+1. Open **[https://chiasma-23f64.web.app](https://chiasma-23f64.web.app)**
 2. Scroll to **Live Ecosystem Sandbox**
 3. Click **Inject Secret Key** in the editor column
 4. Watch Column 2: `sk_live_xxx` becomes `[REDACTED_PII]` instantly
-5. Watch Column 3: Friction gauge rises to 0.98 - routed to System 2
+5. Watch Column 3: Friction gauge rises past the 0.75 threshold - routed to System 2
 6. Click **Watch Demo** to see the automated walkthrough
 
 **To test the Chrome extension locally:**
@@ -217,13 +244,49 @@ cd packages/chrome-extension && pnpm test
 
 ---
 
+## Firebase AI Logic Usage
+
+Judges can verify every Firebase AI Logic and Chrome Built-in AI call directly in the source:
+
+- **Hybrid Model Initialization & Inference (`packages/shared-core/src/firebase-bridge.ts`)**:
+  - `getAI(this.app, { backend: new GoogleAIBackend() })`
+  - `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams: { model: resolveCloudModel(...) } })`
+  - Reads `result.response.inferenceSource` verbatim (`"ON_DEVICE"` or `"IN_CLOUD"`, else `"UNVERIFIED"`) alongside measured wall-clock `latencyMs`.
+  - Invoked strictly from user-activation click paths (`runHybridSynthesis()` in `packages/web-sandbox/src/sandbox/sandbox-context.tsx` and `ESCALATE_REQUEST` in `packages/chrome-extension/src/background/service-worker.ts`).
+- **Cloud Model Guard (`packages/shared-core/src/corpus-callosum.ts`)**:
+  - Active default: `gemini-2.5-flash-lite` (fallback `gemini-3.5-flash-lite`) via `SUPPORTED_CLOUD_MODELS` and `resolveCloudModel()`.
+- **On-Device Capability Probe & Friction Inference**:
+  - `packages/shared-core/src/device-capability.ts`: `probeCapability()` passes identical options to `LanguageModel.availability()` and `LanguageModel.create()` with a 20 s abort cap.
+  - `packages/shared-core/src/friction.ts`: `scoreFriction()` uses on-device `LanguageModel` JSON scoring with deterministic weighted fallback.
+
+## Reproducible PII Scrubber Benchmark
+
+Run `pnpm bench` to reproduce on the 44-snippet corpus (`packages/shared-core/bench/scrub-bench.ts`):
+
+| Metric | Value |
+|---|---|
+| Precision | 100.0% (22/22) |
+| Recall | 100.0% (22/22) |
+| False Positives | 0 |
+| False Negatives | 0 |
+| Avg Tokens Before | 12.8 |
+| Avg Tokens After | 10.2 |
+
+## Evidence Artifacts
+
+- [Baseline (`docs/evidence/baseline.md`)](docs/evidence/baseline.md)
+- [Cloud Model Check (`docs/evidence/model-check.md`)](docs/evidence/model-check.md)
+- [Device Capability Probe (`docs/evidence/capability.md`)](docs/evidence/capability.md)
+- [PII Scrubber Benchmark (`docs/evidence/bench.md`)](docs/evidence/bench.md)
+- Live Firebase Hosting Sandbox: **[https://chiasma-23f64.web.app](https://chiasma-23f64.web.app)**
+
 ## License
 
 Apache License 2.0
 
 ---
 
-## Kiroween 2026
+## #BuildHybridAI 2026
 
 Built for **#BuildHybridAI** (Google × Firebase × Devpost).
 
