@@ -51,6 +51,13 @@ export {
 } from "./device-capability.js";
 
 export {
+  scoreFriction,
+  heuristicFriction,
+  type FrictionSignals,
+  type FrictionAssessment,
+} from "./friction.js";
+
+export {
   ChiasmaFirebaseBridge,
   isFirebaseConfigured,
   sanitizePacketForNetwork,
