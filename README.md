@@ -102,9 +102,10 @@ You type code
 1. Open **[https://chiasma-23f64.web.app](https://chiasma-23f64.web.app)**
 2. Scroll to **Live Ecosystem Sandbox**
 3. Click **Inject Secret Key** in the editor column
-4. Watch Column 2: `sk_live_xxx` becomes `[REDACTED_PII]` instantly
-5. Watch Column 3: Friction gauge rises past the 0.75 threshold - routed to System 2
-6. Click **Watch Demo** to see the automated walkthrough
+4. Watch Column 2: `sk_live_xxx` becomes `[REDACTED_PII]` instantly (4 secrets, 44/300 tokens)
+5. Click **Simulate Coding Block** - friction crosses 0.75 and the router escalates only the scrubbed packet
+6. Click **Run Hybrid Synthesis** - the badge reports the verified source (`CLOUD` on machines without Nano) with latency
+7. Expand **Wire Inspector** to audit the exact JSON payload, its SHA-256 and the forbidden-field count
 
 **To test the Chrome extension locally:**
 
