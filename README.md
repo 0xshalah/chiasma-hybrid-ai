@@ -21,7 +21,7 @@ The video follows one request end to end, with real UI capture (no mockups):
 - **0:50** — the friction gate: 0.82 crosses the 0.75 Remote Config threshold, only the scrubbed packet escalates
 - **1:05** — Firestore proof: the stored node contains `[REDACTED_PII]`, never the raw secret
 - **1:31** — live sandbox walkthrough + Android offline queue
-- **2:00** — 19/19 tests, `tsc` clean, deployed
+- **2:00** — tests green, `tsc` clean, deployed (19 at recording time, 33 today)
 
 <details>
 <summary><b>Screenshots</b></summary>
@@ -215,7 +215,7 @@ pnpm install
 pnpm dev:sandbox          # Web sandbox on localhost:5173
 pnpm build:sandbox        # Build web sandbox → packages/web-sandbox/dist/
 pnpm build:extension      # Build Chrome extension → packages/chrome-extension/dist/
-pnpm test                 # Run all unit tests (web-sandbox + chrome-extension)
+pnpm -r test              # 33 unit/integration tests (shared-core + chrome-extension)
 node deploy-pages.js      # Deploy web sandbox to GitHub Pages (via Git Data API)
 ```
 
@@ -232,7 +232,13 @@ node deploy-pages.js      # Deploy web sandbox to GitHub Pages (via Git Data API
 ## Tests
 
 ```bash
-# Chrome extension integration tests (13 tests)
+# Everything: 33 tests (20 shared-core + 13 chrome-extension)
+pnpm -r test
+
+# PII scrubber regression bench (44 labelled snippets)
+pnpm bench
+
+# Chrome extension integration tests only
 cd packages/chrome-extension && pnpm test
 
 # Android unit tests (run with Android Studio or ./gradlew test)
