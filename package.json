@@ -1,1 +1,27 @@
-{"name": "chiasma-hybrid-ai", "version": "1.0.0", "private": true, "description": "CHIASMA - Bicameral Cognitive Co-Pilot for #BuildHybridAI 2026", "license": "Apache-2.0", "scripts": {"dev:sandbox": "pnpm --filter web-sandbox dev", "dev:extension": "pnpm --filter chrome-extension dev", "build": "pnpm -r build", "build:shared": "pnpm --filter shared-core build", "build:sandbox": "pnpm --filter web-sandbox build", "build:extension": "pnpm --filter chrome-extension build", "lint": "pnpm -r lint", "test": "pnpm -r test", "test:extension": "pnpm --filter chrome-extension test"}, "engines": {"node": ">=20"}, "pnpm": {"onlyBuiltDependencies": ["esbuild"]}}
+{
+    "name":  "chiasma-hybrid-ai",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "CHIASMA - Bicameral Cognitive Co-Pilot for #BuildHybridAI 2026",
+    "license":  "Apache-2.0",
+    "scripts":  {
+                    "dev:sandbox":  "pnpm --filter web-sandbox dev",
+                    "dev:extension":  "pnpm --filter chrome-extension dev",
+                    "build":  "pnpm -r build",
+                    "build:shared":  "pnpm --filter shared-core build",
+                    "build:sandbox":  "pnpm --filter web-sandbox build",
+                    "build:extension":  "pnpm --filter chrome-extension build",
+                    "lint":  "pnpm -r lint",
+                    "test":  "pnpm -r test",
+                    "test:extension":  "pnpm --filter chrome-extension test",
+                    "bench":  "pnpm --filter @chiasma/shared-core build \u0026\u0026 node packages/shared-core/bench/scrub-bench.ts"
+                },
+    "engines":  {
+                    "node":  "\u003e=20"
+                },
+    "pnpm":  {
+                 "onlyBuiltDependencies":  [
+                                               "esbuild"
+                                           ]
+             }
+}
