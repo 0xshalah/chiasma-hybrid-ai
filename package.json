@@ -15,7 +15,8 @@
     "test": "pnpm -r test",
     "test:extension": "pnpm --filter chrome-extension test",
     "bench": "pnpm --filter @chiasma/shared-core build && node packages/shared-core/bench/scrub-bench.ts",
-    "deploy:firebase": "pnpm --filter web-sandbox build:firebase && firebase deploy --only hosting --project chiasma-23f64"
+    "deploy:firebase": "pnpm --filter web-sandbox build:firebase && firebase deploy --only hosting --project chiasma-23f64",
+    "build:firebase": "pnpm --filter web-sandbox build:firebase"
   },
   "engines": {
     "node": ">=20"
