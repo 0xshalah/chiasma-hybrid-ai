@@ -1,14 +1,67 @@
 /**
  * Column 2 - Chrome Side Panel (360px).
- * Shows the live PII Scrubber feed, the Distilled Context Card,
- * and the System 2 Synthesis drawer.
+ * Shows Device capability probe, live PII Scrubber feed, Distilled Context Card,
+ * and System 2 Synthesis drawer.
  */
 
+import { useEffect, useState } from "react";
+import {
+  probeCapability,
+  triggerModelDownload,
+  type CapabilityReport,
+} from "@chiasma/shared-core";
 import { useSandbox } from "./sandbox-context.tsx";
 import { StagePill, deriveStage } from "./StagePill.tsx";
 
 export function SidePanel() {
   const { state } = useSandbox();
+  const [capability, setCapability] = useState<CapabilityReport | null>(null);
+  const [probing, setProbing] = useState(false);
+  const [downloadPct, setDownloadPct] = useState<number | null>(null);
+  const [probeError, setProbeError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    probeCapability({ runBenchmark: false })
+      .then((report) => {
+        if (!cancelled) setCapability(report);
+      })
+      .catch((err) => {
+        if (!cancelled) setProbeError(err instanceof Error ? err.message : "Capability probe failed");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleBenchmark = async () => {
+    setProbing(true);
+    setProbeError(null);
+    try {
+      const report = await probeCapability({ runBenchmark: true });
+      setCapability(report);
+    } catch (err) {
+      setProbeError(err instanceof Error ? err.message : "Benchmark failed");
+    } finally {
+      setProbing(false);
+    }
+  };
+
+  const handleDownload = async () => {
+    setProbing(true);
+    setProbeError(null);
+    setDownloadPct(0);
+    try {
+      const report = await triggerModelDownload((pct) => setDownloadPct(pct));
+      setCapability(report);
+    } catch (err) {
+      setProbeError(err instanceof Error ? err.message : "Model download failed");
+    } finally {
+      setProbing(false);
+      setDownloadPct(null);
+    }
+  };
+
   const isSystem2 = state.routing?.hemisphere === "system2";
   const stage = deriveStage(
     state.scrubResult.hasPII,
@@ -16,6 +69,13 @@ export function SidePanel() {
     state.routing,
     isSystem2,
   );
+
+  const dotColor =
+    capability?.availability === "available"
+      ? "var(--c-system1)"
+      : capability?.availability === "downloadable" || capability?.availability === "downloading"
+        ? "#c27803"
+        : "var(--c-system2)";
 
   return (
     <div
@@ -30,12 +90,101 @@ export function SidePanel() {
         minHeight: "420px",
       }}
     >
-      {/* Frame chrome */}
-      <div className="frame-chrome">
-        Chrome Side Panel · 360px
+      <div className="frame-chrome">Chrome Side Panel Â· 360px</div>
+
+      {/* Compact Device Capability row (P3) */}
+      <div
+        style={{
+          background: "var(--c-surface)",
+          border: "1px solid var(--c-hairline)",
+          borderRadius: "var(--r-sm)",
+          padding: "8px 10px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "4px",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: 600 }}>
+            <span
+              aria-hidden="true"
+              style={{
+                width: "8px",
+                height: "8px",
+                borderRadius: "50%",
+                background: dotColor,
+                display: "inline-block",
+              }}
+            />
+            <span>Device capability:</span>
+            <span style={{ fontFamily: "var(--font-mono)", color: dotColor }}>
+              {capability?.availability ?? "checking..."}
+            </span>
+          </div>
+          <div style={{ display: "flex", gap: "4px" }}>
+            {capability?.availability === "downloadable" && (
+              <button
+                type="button"
+                onClick={() => { void handleDownload(); }}
+                disabled={probing}
+                style={{
+                  fontSize: "10px",
+                  fontFamily: "var(--font-mono)",
+                  padding: "2px 6px",
+                  borderRadius: "var(--r-xs)",
+                  border: "1px solid var(--c-system1)",
+                  background: "var(--c-system1-soft)",
+                  color: "var(--c-system1)",
+                  cursor: "pointer",
+                }}
+              >
+                {downloadPct !== null ? `Downloading ${downloadPct}%` : "Download model"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => { void handleBenchmark(); }}
+              disabled={probing}
+              style={{
+                fontSize: "10px",
+                fontFamily: "var(--font-mono)",
+                padding: "2px 6px",
+                borderRadius: "var(--r-xs)",
+                border: "1px solid var(--c-hairline)",
+                background: "var(--c-surface-raised)",
+                color: "var(--c-ink)",
+                cursor: "pointer",
+              }}
+            >
+              {probing ? "Probing..." : capability?.availability === "available" ? "Benchmark" : "Probe"}
+            </button>
+          </div>
+        </div>
+
+        {capability?.measured && (
+          <div style={{ fontSize: "10px", fontFamily: "var(--font-mono)", color: "var(--c-system1)" }}>
+            p50: {capability.measured.p50Ms} ms Â· p95: {capability.measured.p95Ms} ms Â· {capability.measured.tokensPerSec} tok/s
+          </div>
+        )}
+
+        {capability?.availability === "unavailable" && (
+          <div style={{ fontSize: "10px", color: "var(--c-ink-muted)", lineHeight: 1.35 }}>
+            {capability.reason} Enable{" "}
+            <code style={{ fontFamily: "var(--font-mono)", fontSize: "9px" }}>
+              chrome://flags/#prompt-api-for-gemini-nano-multimodal-input
+            </code>{" "}
+            on Chrome 139+ desktop.
+          </div>
+        )}
+
+        {probeError && (
+          <div role="alert" style={{ fontSize: "10px", color: "var(--c-system2)", fontFamily: "var(--font-mono)" }}>
+            {probeError}
+          </div>
+        )}
       </div>
 
-      {/* Status header - stage pill pattern from cursor DESIGN.md */}
+      {/* Status header */}
       <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-sm)" }}>
         <StagePill stage={stage} />
         {state.scrubResult.hasPII && (
@@ -122,7 +271,7 @@ export function SidePanel() {
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {state.contextPacket.tokenCount} / 300 tokens · {state.contextPacket.source}
+            {state.contextPacket.tokenCount} / 300 tokens Â· {state.contextPacket.source}
           </div>
         </div>
       )}
@@ -142,12 +291,11 @@ export function SidePanel() {
           </div>
           <p style={{ fontSize: "var(--fs-body)", lineHeight: "var(--lh-body)" }}>
             {state.routing?.reason === "manual-trigger"
-              ? "Manual cloud escalation triggered. Analyzing context packet with last 5 nodes from Firestore…"
+              ? "Manual cloud escalation triggered. Analyzing context packet with last 5 nodes from Firestore..."
               : state.routing?.reason === "above-threshold"
                 ? "Friction exceeded threshold. Cloud reasoning engaged for deeper synthesis."
-                : "Gemini Nano 4 unavailable - falling back to cloud reasoning."}
+                : "On-device Nano unavailable - falling back to cloud reasoning."}
           </p>
-          {/* P2 fix: reassurance that PII was already scrubbed before this packet left the device */}
           <p style={{
             fontSize: "var(--fs-micro)",
             fontFamily: "var(--font-mono)",
@@ -157,7 +305,7 @@ export function SidePanel() {
             borderRadius: "var(--r-xs)",
             padding: "4px 8px",
           }}>
-            PII scrubbed before sending - only the sanitized ≤300-token packet was transmitted.
+            PII scrubbed before sending - only the sanitized under-300-token packet was transmitted.
           </p>
         </div>
       )}
@@ -165,9 +313,8 @@ export function SidePanel() {
   );
 }
 
-/** Render redacted text, highlighting [REDACTED_PII] badges. */
 function renderRedactedText(text: string) {
-  if (!text) return <span style={{ color: "var(--c-ink-muted)" }}>Awaiting input…</span>;
+  if (!text) return <span style={{ color: "var(--c-ink-muted)" }}>Awaiting input...</span>;
   const parts = text.split(/(\[REDACTED_PII\])/g);
   return parts.map((part, i) => {
     if (part === "[REDACTED_PII]") {

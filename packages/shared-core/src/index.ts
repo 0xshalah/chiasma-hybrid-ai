@@ -41,6 +41,16 @@ export {
 } from "./nano-client.js";
 
 export {
+  probeCapability,
+  triggerModelDownload,
+  PROBE_MODEL_OPTIONS,
+  type CapabilityReport,
+  type CapabilityAvailability,
+  type ModelParamsReport,
+  type MeasuredBenchmark,
+} from "./device-capability.js";
+
+export {
   ChiasmaFirebaseBridge,
   isFirebaseConfigured,
   sanitizePacketForNetwork,
