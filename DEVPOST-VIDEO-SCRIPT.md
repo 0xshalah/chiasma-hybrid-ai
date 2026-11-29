@@ -40,7 +40,7 @@ Here is the Chiasma Chrome Extension running live. As I type a Stripe key and an
 ```
 
 ### Scene 3 (1:12 to 1:45) - Firebase Console Proof
-**Screen action:** Switch to Tab 3 (Firebase Console for `chiasma-23f64`). Click a document in `users/chiasma-default-user/contextNodes` showing redacted text with zero raw secrets. Switch briefly to Remote Config showing `friction_escalation_threshold = 0.75` and `cloud_model = gemini-2.0-flash`.
+**Screen action:** Switch to Tab 3 (Firebase Console for `chiasma-23f64`). Click a document in `users/chiasma-default-user/contextNodes` showing redacted text with zero raw secrets. Switch briefly to Remote Config showing `friction_escalation_threshold = 0.75` and `cloud_model = gemini-2.5-flash-lite`.
 
 **TTS Block 3:**
 ```text

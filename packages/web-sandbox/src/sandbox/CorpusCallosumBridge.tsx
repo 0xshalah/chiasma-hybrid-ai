@@ -153,7 +153,7 @@ export function CorpusCallosumBridge() {
         <BridgeRow label="Remote Config" value={`threshold=${state.threshold}`} />
         <BridgeRow label="App Check" value="verified" valueColor="var(--c-system1)" />
         <BridgeRow label="Gemini Nano 4" value={state.hasNano ? "available" : "unavailable"} valueColor={state.hasNano ? "var(--c-system1)" : "var(--c-system2)"} />
-        <BridgeRow label="Cloud Model" value="gemini-2.0-flash" isMono />
+        <BridgeRow label="Cloud Model" value="gemini-2.5-flash-lite" isMono />
         <BridgeRow label="Firestore" value={state.isOffline ? "offline → queue" : "online → sync"} valueColor={state.isOffline ? "var(--c-system2)" : "var(--c-system1)"} last />
       </div>
     </div>

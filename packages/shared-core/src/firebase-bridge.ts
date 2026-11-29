@@ -38,7 +38,7 @@ import {
   type RemoteConfig,
 } from "firebase/remote-config";
 
-import { DEFAULT_REMOTE_CONFIG } from "./corpus-callosum.js";
+import { DEFAULT_REMOTE_CONFIG, resolveCloudModel } from "./corpus-callosum.js";
 import { containsPII, scrubPII } from "./pii-scrubber.js";
 import type {
   ContextNode,
@@ -261,7 +261,7 @@ export class ChiasmaFirebaseBridge {
       : InferenceMode.ONLY_IN_CLOUD;
     const model = getGenerativeModel(ai, {
       mode,
-      model: options?.cloudModel ?? this.config.cloudModel ?? DEFAULT_REMOTE_CONFIG.cloudModel,
+      inCloudParams: { model: resolveCloudModel(options?.cloudModel ?? this.config.cloudModel) },
     });
 
     const prompt = [

@@ -20,10 +20,36 @@ import type {
   RoutingDecision,
 } from "./types.js";
 
+/** Supported active cloud models (gemini-2.0-flash retired 2026-06-01; gemini-2.5-flash deprecated 2026-12-01). */
+export const SUPPORTED_CLOUD_MODELS = [
+  "gemini-2.5-flash-lite",
+  "gemini-3.5-flash-lite",
+] as const;
+
+export type SupportedCloudModel = (typeof SUPPORTED_CLOUD_MODELS)[number];
+
+const warnedModels = new Set<string>();
+
+/**
+ * Runtime guard: ensures retired or unknown cloud models fall back to the first supported model.
+ */
+export function resolveCloudModel(requested?: string): SupportedCloudModel {
+  if (requested && (SUPPORTED_CLOUD_MODELS as readonly string[]).includes(requested)) {
+    return requested as SupportedCloudModel;
+  }
+  if (requested && !warnedModels.has(requested)) {
+    warnedModels.add(requested);
+    console.warn(
+      `[CHIASMA] Unsupported or retired cloud model "${requested}" - falling back to "${SUPPORTED_CLOUD_MODELS[0]}"`,
+    );
+  }
+  return SUPPORTED_CLOUD_MODELS[0];
+}
+
 /** Default Remote Config values (used before Firebase fetch completes). */
 export const DEFAULT_REMOTE_CONFIG: RemoteConfigValues = {
   frictionEscalationThreshold: 0.75,
-  cloudModel: "gemini-2.0-flash",
+  cloudModel: SUPPORTED_CLOUD_MODELS[0],
   appCheckEnforced: true,
 };
 

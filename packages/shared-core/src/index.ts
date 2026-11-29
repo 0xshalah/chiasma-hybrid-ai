@@ -20,6 +20,9 @@ export {
   decayFriction,
   hemisphereLabel,
   DEFAULT_REMOTE_CONFIG,
+  SUPPORTED_CLOUD_MODELS,
+  resolveCloudModel,
+  type SupportedCloudModel,
 } from "./corpus-callosum.js";
 
 export {
