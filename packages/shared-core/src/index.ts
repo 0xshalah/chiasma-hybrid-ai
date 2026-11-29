@@ -44,6 +44,10 @@ export {
   ChiasmaFirebaseBridge,
   isFirebaseConfigured,
   sanitizePacketForNetwork,
+  buildWirePayload,
+  sha256Hex,
   type ChiasmaFirebaseConfig,
+  type ReportedInferenceSource,
+  type WirePayloadAudit,
   type System2SynthesisResult,
 } from "./firebase-bridge.js";

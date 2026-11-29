@@ -66,6 +66,7 @@ export function App() {
 
         <SynthesisCard
           synthesis={state.synthesis}
+          meta={state.synthesisMeta}
           loading={state.synthesisLoading}
           error={state.synthesisError}
           onEscalate={escalate}

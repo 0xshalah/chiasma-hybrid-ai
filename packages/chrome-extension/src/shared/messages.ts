@@ -1,7 +1,21 @@
 /**
  * Typed message bus - shared between content script, service worker, and side panel.
  */
-import type { ScrubResult, ContextPacket, FrictionScore, RoutingDecision } from "@chiasma/shared-core";
+import type {
+  ScrubResult,
+  ContextPacket,
+  FrictionScore,
+  RoutingDecision,
+  ReportedInferenceSource,
+} from "@chiasma/shared-core";
+
+export interface SynthesisMeta {
+  inferenceSource: ReportedInferenceSource;
+  model: string;
+  latencyMs: number;
+  whyCloud?: string;
+  payloadSha256?: string;
+}
 
 export type ChiasmaMessage =
   | { type: "TEXT_CHANGED"; text: string; source: string }
@@ -10,7 +24,7 @@ export type ChiasmaMessage =
   | { type: "FRICTION_UPDATE"; friction: FrictionScore }
   | { type: "ROUTING_DECISION"; routing: RoutingDecision }
   | { type: "ESCALATE_REQUEST" }
-  | { type: "SYNTHESIS_RESULT"; synthesis: string }
+  | { type: "SYNTHESIS_RESULT"; synthesis: string; meta?: SynthesisMeta }
   | { type: "SYNTHESIS_ERROR"; error: string }
   | { type: "STAGE_UPDATE"; stage: ExtensionStage };
 
@@ -28,6 +42,7 @@ export interface ExtensionState {
   friction: FrictionScore | null;
   routing: RoutingDecision | null;
   synthesis: string | null;
+  synthesisMeta: SynthesisMeta | null;
   synthesisLoading: boolean;
   synthesisError: string | null;
   stage: ExtensionStage;
@@ -41,6 +56,7 @@ export const DEFAULT_STATE: ExtensionState = {
   friction: null,
   routing: null,
   synthesis: null,
+  synthesisMeta: null,
   synthesisLoading: false,
   synthesisError: null,
   stage: "idle",
