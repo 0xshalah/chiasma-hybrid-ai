@@ -206,20 +206,26 @@ export class ChiasmaFirebaseBridge {
     this.app = existing ?? initializeApp(options, "chiasma");
     this.db = getFirestore(this.app);
 
-    if (typeof globalThis !== "undefined" && (this.config.appCheckDebugToken || this.config.recaptchaSiteKey)) {
+    const debugToken =
+      this.config.appCheckDebugToken && !this.config.appCheckDebugToken.startsWith("your-")
+        ? this.config.appCheckDebugToken
+        : undefined;
+
+    if (typeof globalThis !== "undefined" && "document" in globalThis && (debugToken || this.config.recaptchaSiteKey)) {
       try {
-        if (this.config.appCheckDebugToken && !this.config.appCheckDebugToken.startsWith("your-")) {
+        // The debug token must be on the global before App Check initialises.
+        if (debugToken) {
           (globalThis as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
-            this.config.appCheckDebugToken;
+            debugToken;
         }
-        if ("document" in globalThis && this.config.recaptchaSiteKey) {
-          this.appCheck = initializeAppCheck(this.app, {
-            provider: new ReCaptchaV3Provider(this.config.recaptchaSiteKey),
-            isTokenAutoRefreshEnabled: true,
-          });
-        }
+        this.appCheck = initializeAppCheck(this.app, {
+          provider: new ReCaptchaV3Provider(this.config.recaptchaSiteKey ?? "chiasma-debug-provider"),
+          isTokenAutoRefreshEnabled: true,
+          ...(debugToken ? { debugToken } : {}),
+        });
       } catch {
         // App Check may fail in non-DOM contexts (e.g. MV3 Service Worker)
+        this.appCheck = null;
       }
     }
 

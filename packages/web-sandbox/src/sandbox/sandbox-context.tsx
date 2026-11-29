@@ -23,6 +23,7 @@ import {
   detectNanoCapability,
   ChiasmaFirebaseBridge,
   DEFAULT_REMOTE_CONFIG,
+  humanizeAiError,
   resolveCloudModel,
   type ScrubResult,
   type ContextPacket,
@@ -458,7 +459,7 @@ export function SandboxProvider({ children }: { children: ReactNode }) {
       } catch (err) {
         dispatch({
           type: "SET_SYNTHESIS_ERROR",
-          error: err instanceof Error ? err.message : "Hybrid synthesis failed",
+          error: humanizeAiError(err),
         });
       }
     },

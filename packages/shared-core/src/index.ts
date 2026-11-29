@@ -68,3 +68,5 @@ export {
   type WirePayloadAudit,
   type System2SynthesisResult,
 } from "./firebase-bridge.js";
+
+export { explainAiError, humanizeAiError } from "./errors.js";
